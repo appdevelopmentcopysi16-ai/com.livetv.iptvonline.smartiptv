@@ -125,19 +125,6 @@ public class IntroDesignEightScreen extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (!CommonAds.isOptionAdRunning()) {
-            binding.introEnd1.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd2.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd3.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd4.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd5.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd6.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd7.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd8.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd9.setImageResource(R.drawable.ic_unselected_lang);
-            binding.introEnd10.setImageResource(R.drawable.ic_unselected_lang);
-            isSelectedIntro = false;
-        }
         overridePendingTransition(0, 0);
     }
 

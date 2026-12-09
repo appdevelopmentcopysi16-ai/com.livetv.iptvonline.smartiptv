@@ -196,10 +196,6 @@ public class IntroDesignFourScreen extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (!CommonAds.isOptionAdRunning()) {
-            unSelectedIntro();
-            isSelectedIntro = false;
-        }
         overridePendingTransition(0, 0);
     }
 

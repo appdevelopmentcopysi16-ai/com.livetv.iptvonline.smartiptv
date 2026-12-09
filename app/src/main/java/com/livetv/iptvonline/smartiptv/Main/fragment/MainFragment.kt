@@ -53,6 +53,7 @@ import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControlPreference.setAd
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppOpenAdView
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.InterstitialAdScreen
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.NativeManegeView
+import com.livetv.iptvonline.smartiptv.Main.adsmanege.manegeView.BigNativeViewAds
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.QuizAdManege
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -108,6 +109,12 @@ class MainFragment : Fragment() {
             true
         }
         setupRoundedCorners()
+        // Big native ad card at the top of the home page (first main page only). BigNativeViewAds uses the
+        // existing native ad flow (ads free / Native_By_Page / quiz fallback); with no ad it collapses to 0 high.
+        if (pageIndex == 0) {
+            view.findViewById<FrameLayout>(R.id.home_native_ad_container)
+                .addView(BigNativeViewAds(requireContext()))
+        }
     }
 
     private fun showAddWidgetMenuAtPosition(parentView: View, x: Int, y: Int) {
@@ -299,6 +306,14 @@ class MainFragment : Fragment() {
                 }
             }
         }
+
+        // Never cut the clock / search bar: when the rows get shorter (native ad card on top of the page) the
+        // widget keeps the height its content needs. With the normal row height this stays the span height.
+        customView.measure(
+            View.MeasureSpec.makeMeasureSpec(pixelWidth, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        )
+        if (customView.measuredHeight > pixelHeight) wrapper.layoutParams.height = customView.measuredHeight
 
         wrapper.addView(customView)
         setupDraggableWidget(wrapper, widgetInfo)

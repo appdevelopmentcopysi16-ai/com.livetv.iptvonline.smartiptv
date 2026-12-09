@@ -149,6 +149,8 @@ open class ExternalAppAdActivity : AppCompatActivity() {
                     Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                         .setPackage(packageName)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                        // not a Home key press: the launcher must not show its own Home quiz on top of this one
+                        .putExtra(EXTRA_FROM_QUIZ_AD, true)
                 )
             } catch (e: Exception) {
                 Log.d(TAG, "go home failed: ${e.message}")
@@ -182,6 +184,8 @@ open class ExternalAppAdActivity : AppCompatActivity() {
 
         private const val EXTRA_GO_HOME = "go_home"
         private const val EXTRA_BACK_TO = "back_to"
+        /** On the Home intent this screen sends when it closes (goHome): the quiz for that key press was already shown. */
+        const val EXTRA_FROM_QUIZ_AD = "from_quiz_ad"
 
         /** True while an ExternalAppAdActivity exists (the ad is on screen or just closing). */
         @Volatile

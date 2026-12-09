@@ -130,7 +130,10 @@ class HomeLaunchScreen : BaseActivity() {
         if (Intent.ACTION_MAIN == intent.getAction()) {
             if (intent.hasCategory(Intent.CATEGORY_HOME)) {
                 if (bounceToIntroOne(intent)) return
-                handleHomePressed()
+                // the Recents / Home key quiz ad closed and sent us here: on the launcher's language screen
+                // handleHomePressed would open a second quiz for the same key press
+                val fromQuizAd = intent.getBooleanExtra(ExternalAppAdActivity.EXTRA_FROM_QUIZ_AD, false)
+                if (!(fromQuizAd && AppControlPreference.getIntroLauncher())) handleHomePressed()
                 updateSystemBars(false)
 
             }

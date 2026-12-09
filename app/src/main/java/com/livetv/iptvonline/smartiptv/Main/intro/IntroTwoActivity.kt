@@ -205,10 +205,6 @@ class IntroTwoActivity :  BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!CommonAds.isOptionAdRunning()) {
-            unselection()
-            is_selected = false
-        }
         overridePendingTransition(0, 0)
     }
 
