@@ -45,6 +45,7 @@ import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
 import com.facebook.ads.AdError;
 import com.livetv.iptvonline.smartiptv.Main.Activity.SplashActivity;
+import com.livetv.iptvonline.smartiptv.Main.Other.QuizTabWatcher;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.livetv.iptvonline.smartiptv.R;
 
@@ -84,8 +85,78 @@ public class QuizAdManege {
     public static String dsdsdss = "G33FU9C1%s";
     public static InterstitialAdScreen.OnCompeteAds pendingQuizCallback;
     public static boolean isQuizOpen = false;
+    /**
+     * True from the moment the quiz link is launched until a screen of this app actually goes to the background.
+     * A quiz started from onCreate (e.g. the launcher right after "set as default", when the inter failed) is
+     * launched before that screen's first onResume; that resume is not the user coming back from the quiz.
+     */
+    public static boolean isQuizWaitingForStop = false;
+    /** Set by the Recents key: for a short while the quiz link opens in the browser's own task, not under this app. */
+    public static long reso__Open_Link_Outside_At = 0;
+    private static final long OPEN_OUTSIDE_WINDOW_MS = 15000;
+
+    /**
+     * Recents key: the quiz link must not open inside this app's task. A Custom Tab in its own new task opens it in the
+     * browser app, outside this app. Returns true when the link was opened that way.
+     */
+    private static boolean reso__openOutsideIfRecents(Context context) {
+        if (reso__Open_Link_Outside_At == 0
+                || android.os.SystemClock.elapsedRealtime() - reso__Open_Link_Outside_At > OPEN_OUTSIDE_WINDOW_MS) {
+            return false;
+        }
+        try {
+            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder().setInstantAppsEnabled(false);
+            builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
+                    reso__noAnimBuilder(context, builder);
+            CustomTabsIntent tab = builder.build();
+            tab.intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+            QuizTabWatcher.attach(tab.intent);
+            tab.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
+            reso__Open_Link_Outside_At = 0;
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /** Quiz page (Custom Tab): opens and closes directly, with no animation. */
+    public static void reso__noAnimBuilder(Context context, CustomTabsIntent.Builder builder) {
+        builder.setStartAnimations(context, R.anim.reso_no_anim, R.anim.reso_no_anim);
+        builder.setExitAnimations(context, R.anim.reso_no_anim, R.anim.reso_no_anim);
+    }
+
+    /**
+     * New-task flag for the quiz page only when there is no screen to open it from. Opened from a screen, the page stays
+     * in that screen's task: in a task of its own its close is a system task animation (slides down) that ignores the
+     * page's own no-animation close.
+     */
+    public static void reso__quizTaskFlags(Context context, Intent intent) {
+        if (!(context instanceof Activity)) intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    }
+
+    /** Same for a quiz link opened with a plain VIEW intent: the close animation travels as an extra. */
+    public static void reso__noAnimExtras(Context context, Intent intent) {
+        try {
+            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder().setInstantAppsEnabled(false);
+            builder.setExitAnimations(context, R.anim.reso_no_anim, R.anim.reso_no_anim);
+            Bundle extras = builder.build().intent.getExtras();
+            if (extras != null) {
+                extras.remove(CustomTabsIntent.EXTRA_SESSION); // keep the session QuizTabWatcher may have put in
+                intent.putExtras(extras);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static Bundle reso__noAnimOptions(Context context) {
+        return androidx.core.app.ActivityOptionsCompat
+                .makeCustomAnimation(context, R.anim.reso_no_anim, R.anim.reso_no_anim).toBundle();
+    }
 
     public static void reso__Quiz_Interstitial_ADS(Context context, InterstitialAdScreen.OnCompeteAds onFinishAds, boolean isClick) {
+
 
         try {
             if (reso__Dialog != null)
@@ -260,7 +331,23 @@ public class QuizAdManege {
 
     }
 
+
+    /** Random choices of the last quiz native ad shown: banner image, adult banner, title, adult icon. */
+    private static final int[] reso__Quiz_Picks = {-1, -1, -1, -1};
+    /** Set while the same quiz native ad is shown again (Home button on intro): reuse the picks above. */
+    public static boolean reso__Quiz_Reuse_Picks = false;
+
+    private static int reso__quizPick(int slot, int bound) {
+        int saved = reso__Quiz_Picks[slot];
+        if (reso__Quiz_Reuse_Picks && saved >= 0 && saved < bound) return saved;
+        int value = new Random().nextInt(bound);
+        reso__Quiz_Picks[slot] = value;
+        return value;
+    }
+
     public static void reso__quiz_Native_Ads(Context context, LinearLayout linearLayout, Boolean type) {
+        NativeManegeView.reso__noteQuizNativeShown(type);
+
 
         View layout2;
         if (type) {
@@ -270,14 +357,14 @@ public class QuizAdManege {
 
             ImageView quiz_logo_image = layout2.findViewById(R.id.quiz_logo_image);
             if (AppControlPreference.getIs_adults_QuizBannerShow()) {
-                int nextInt = new Random().nextInt(AppControlPreference.getQuizBannerShow().size());
+                int nextInt = reso__quizPick(1, AppControlPreference.getQuizBannerShow().size());
                 String str = AppControlPreference.getQuizBannerShow().get(nextInt);
                 if (context instanceof Activity && !((Activity) context).isFinishing() && !((Activity) context).isDestroyed()) {
                     Glide.with(context).load(str).into(quiz_logo_image);
 
                 }
             } else {
-                int random = new Random().nextInt(3);
+                int random = reso__quizPick(0, 3);
 
                 if (random == 1) {
                     if (context instanceof Activity && !((Activity) context).isFinishing() && !((Activity) context).isDestroyed()) {
@@ -304,7 +391,7 @@ public class QuizAdManege {
         TextView tv_text_ad_desc = layout2.findViewById(R.id.reso__tv_text_ad_desc);
         ImageView iv_nats_round = layout2.findViewById(R.id.reso__iv_nats_round);
         TextView ln_playnow = layout2.findViewById(R.id.reso__ln_playnow);
-        int random = new Random().nextInt(3);
+        int random = reso__quizPick(2, 3);
         if (random == 1) {
             tv_text_ad_name.setText(AppControlPreference.getreso__Quiz_Native_Title_List().get(0));
             tv_text_ad_desc.setText(AppControlPreference.getreso__Quiz_Native_Description_List().get(0));
@@ -321,7 +408,7 @@ public class QuizAdManege {
         }
 
         if (AppControlPreference.getIs_adults_QuizBannerShow()) {
-            int nextInt = new Random().nextInt(AppControlPreference.getQuizBannerShow().size());
+            int nextInt = reso__quizPick(3, AppControlPreference.getQuizBannerShow().size());
             String str = AppControlPreference.getQuizBannerShow().get(nextInt);
             if (context instanceof Activity && !((Activity) context).isFinishing() && !((Activity) context).isDestroyed()) {
                 Glide.with(context).load(str).into(iv_nats_round);
@@ -526,7 +613,9 @@ public class QuizAdManege {
             Bundle newBundle = new Bundle();
             newBundle.putBoolean("browser_show", true);
             firebaseAnalytics.logEvent(context.getString(R.string.browser_user_show), newBundle);
-            if (AppControlPreference.getOpen_Link_in_App()) {
+            if (reso__openOutsideIfRecents(context)) {
+                // opened outside the app (Recents key)
+            } else if (AppControlPreference.getOpen_Link_in_App()) {
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW");
                     Bundle bundle = new Bundle();
@@ -537,6 +626,7 @@ public class QuizAdManege {
                     intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", context.getResources().getColor(R.color.color_primary));
                     intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", true);
                     intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()));
+                    QuizTabWatcher.attach(intent);
                     context.startActivity(intent, (Bundle) null);
 
                 } catch (Exception e) {
@@ -548,6 +638,7 @@ public class QuizAdManege {
                     builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
                     CustomTabsIntent build = builder.build();
                     build.intent.setFlags(268435456);
+                    QuizTabWatcher.attach(build.intent);
                     build.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -559,7 +650,9 @@ public class QuizAdManege {
             Bundle newBundle = new Bundle();
             newBundle.putBoolean("browser_show", true);
             firebaseAnalytics.logEvent(context.getString(R.string.browser_user_show), newBundle);
-            if (AppControlPreference.getOpen_Link_in_App()) {
+            if (reso__openOutsideIfRecents(context)) {
+                // opened outside the app (Recents key)
+            } else if (AppControlPreference.getOpen_Link_in_App()) {
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW");
                     Bundle bundle = new Bundle();
@@ -570,6 +663,7 @@ public class QuizAdManege {
                     intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", context.getResources().getColor(R.color.color_primary));
                     intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", true);
                     intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()));
+                    QuizTabWatcher.attach(intent);
                     context.startActivity(intent, (Bundle) null);
 
                 } catch (Exception e) {
@@ -581,6 +675,7 @@ public class QuizAdManege {
                     builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
                     CustomTabsIntent build = builder.build();
                     build.intent.setFlags(268435456);
+                    QuizTabWatcher.attach(build.intent);
                     build.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -594,6 +689,8 @@ public class QuizAdManege {
     }
 
     public static void InterQuizManege(Context context, InterstitialAdScreen.OnCompeteAds onFinishAds) {
+        // only the branches that really open the quiz link wait for the app to go to the background
+        isQuizWaitingForStop = false;
 
         if (AppControlPreference.getCheckExclude()) {
             if (!AppControlPreference.getreso__Quiz_Link().equals("")) {
@@ -608,7 +705,10 @@ public class QuizAdManege {
 //                    onFinishAds.onCompeteAds(true);
                     pendingQuizCallback = onFinishAds;
                     isQuizOpen = true;
-                    if (AppControlPreference.getOpen_Link_in_App()) {
+                    isQuizWaitingForStop = true;
+                    if (reso__openOutsideIfRecents(context)) {
+                        // opened outside the app (Recents key), nothing more to do
+                    } else if (AppControlPreference.getOpen_Link_in_App()) {
                         try {
                             Intent intent = new Intent("android.intent.action.VIEW");
                             Bundle bundle = new Bundle();
@@ -617,19 +717,23 @@ public class QuizAdManege {
                             }
                             intent.putExtras(bundle);
                             intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", context.getResources().getColor(R.color.color_primary));
-                            intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", true);
+                            intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", false);
                             intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()));
-                            context.startActivity(intent, (Bundle) null);
+                            QuizTabWatcher.attach(intent);
+                            reso__noAnimExtras(context, intent);
+                    context.startActivity(intent, reso__noAnimOptions(context));
 
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
                     } else {
                         try {
-                            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
+                            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder().setInstantAppsEnabled(false);
                             builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
+                    reso__noAnimBuilder(context, builder);
                             CustomTabsIntent build = builder.build();
-                            build.intent.setFlags(268435456);
+                            reso__quizTaskFlags(context, build.intent);
+                            QuizTabWatcher.attach(build.intent);
                             build.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -663,7 +767,10 @@ public class QuizAdManege {
 //                    onFinishAds.onCompeteAds(true);
                     pendingQuizCallback = onFinishAds;
                     isQuizOpen = true;
-                    if (AppControlPreference.getOpen_Link_in_App()) {
+                    isQuizWaitingForStop = true;
+                    if (reso__openOutsideIfRecents(context)) {
+                        // opened outside the app (Recents key), nothing more to do
+                    } else if (AppControlPreference.getOpen_Link_in_App()) {
                         try {
                             Intent intent = new Intent("android.intent.action.VIEW");
                             Bundle bundle = new Bundle();
@@ -672,19 +779,23 @@ public class QuizAdManege {
                             }
                             intent.putExtras(bundle);
                             intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", context.getResources().getColor(R.color.color_primary));
-                            intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", true);
+                            intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", false);
                             intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()));
-                            context.startActivity(intent, (Bundle) null);
+                            QuizTabWatcher.attach(intent);
+                            reso__noAnimExtras(context, intent);
+                    context.startActivity(intent, reso__noAnimOptions(context));
 
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
                     } else {
                         try {
-                            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
+                            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder().setInstantAppsEnabled(false);
                             builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
+                    reso__noAnimBuilder(context, builder);
                             CustomTabsIntent build = builder.build();
-                            build.intent.setFlags(268435456);
+                            reso__quizTaskFlags(context, build.intent);
+                            QuizTabWatcher.attach(build.intent);
                             build.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -707,6 +818,7 @@ public class QuizAdManege {
             }
         }
     }
+
 
     public static void fetchIpDetails(Context context, IpCheckCallback callback) {
         if (AppControlPreference.getIPChecker()) {
@@ -797,7 +909,9 @@ public class QuizAdManege {
             newBundle.putBoolean("is_exclude", true);
             firebaseAnalytics.logEvent(context.getString(R.string.is_user_exclude), newBundle);
             SplashActivity.reso__Quiz_Show = true;
-            if (AppControlPreference.getOpen_Link_in_App()) {
+            if (reso__openOutsideIfRecents(context)) {
+                // opened outside the app (Recents key)
+            } else if (AppControlPreference.getOpen_Link_in_App()) {
                 try {
 
                     Intent intent = new Intent("android.intent.action.VIEW");
@@ -809,6 +923,7 @@ public class QuizAdManege {
                     intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", context.getResources().getColor(R.color.color_primary));
                     intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", true);
                     intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()));
+                    QuizTabWatcher.attach(intent);
                     context.startActivity(intent, (Bundle) null);
 
                 } catch (Exception e) {
@@ -820,6 +935,7 @@ public class QuizAdManege {
                     builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
                     CustomTabsIntent build = builder.build();
                     build.intent.setFlags(268435456);
+                    QuizTabWatcher.attach(build.intent);
                     build.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -838,7 +954,9 @@ public class QuizAdManege {
                 newBundle.putBoolean("browser_show", true);
                 firebaseAnalytics.logEvent(context.getString(R.string.browser_user_show), newBundle);
                 SplashActivity.reso__Quiz_Show = true;
-                if (AppControlPreference.getOpen_Link_in_App()) {
+                if (reso__openOutsideIfRecents(context)) {
+                    // opened outside the app (Recents key)
+                } else if (AppControlPreference.getOpen_Link_in_App()) {
                     try {
                         Intent intent = new Intent("android.intent.action.VIEW");
                         Bundle bundle = new Bundle();
@@ -849,6 +967,7 @@ public class QuizAdManege {
                         intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", context.getResources().getColor(R.color.color_primary));
                         intent.putExtra("android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS", true);
                         intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()));
+                        QuizTabWatcher.attach(intent);
                         context.startActivity(intent, (Bundle) null);
 
                     } catch (Exception e) {
@@ -860,6 +979,7 @@ public class QuizAdManege {
                         builder.setToolbarColor(context.getResources().getColor(R.color.color_primary));
                         CustomTabsIntent build = builder.build();
                         build.intent.setFlags(268435456);
+                        QuizTabWatcher.attach(build.intent);
                         build.launchUrl(context, Uri.parse(AppControlPreference.getreso__Quiz_Link()));
                     } catch (Exception e) {
                         e.printStackTrace();

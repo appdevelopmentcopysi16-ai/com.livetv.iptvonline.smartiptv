@@ -145,6 +145,30 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 
+    <style name="Theme.ExternalAppAd" parent="Theme.MainActivityTheme">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <!-- Android 12+: no app-icon splash screen when the quiz screen opens in its own task -->
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Home button on an intro screen: solid quiz screen (no wallpaper), drawn like the intro screens. -->
+    <style name="Theme.ExternalAppAd.Solid">
+        <item name="android:windowBackground">@drawable/bg_app_screen</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/bg_color</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
     <style name="vardo_RatingBar" parent="Theme.AppCompat">
         <item name="colorControlNormal">#ADA1A1A1</item>
         <item name="colorControlActivated">#AD707070</item>

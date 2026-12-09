@@ -119,6 +119,65 @@ public class AppControlPreference {
     private static String is_app_multi_types_ads_Priority = "is_app_multi_types_ads_Priority";
     private static String is_HomePriorityOneAds = "is_HomePriorityOneAds";
 
+    private static final String Option_AD_Show_List = "Option_AD_Show_List";
+    private static final String Recent_Quiz_Show = "Recent_Quiz_Show";
+    private static final String Timer_Quiz_Show = "Timer_Quiz_Show";
+    private static final String Timer_Quiz_Time = "Timer_Quiz_Time";
+    private static final String Back_Quiz_Show = "Back_Quiz_Show";
+    private static final String intro_option_ad_show = "intro_option_ad_show";
+
+    public static void setRecent_Quiz_Show(boolean value) {
+        manegePrefUtils().edit().putBoolean(Recent_Quiz_Show, value).apply();
+    }
+
+    public static boolean getRecent_Quiz_Show() {
+        return manegePrefUtils().getBoolean(Recent_Quiz_Show, false);
+    }
+
+    public static void setBack_Quiz_Show(boolean value) {
+        manegePrefUtils().edit().putBoolean(Back_Quiz_Show, value).apply();
+    }
+
+    public static boolean getBack_Quiz_Show() {
+        return manegePrefUtils().getBoolean(Back_Quiz_Show, false);
+    }
+
+    public static void setintro_option_ad_show(boolean value) {
+        manegePrefUtils().edit().putBoolean(intro_option_ad_show, value).apply();
+    }
+
+    public static boolean getintro_option_ad_show() {
+        return manegePrefUtils().getBoolean(intro_option_ad_show, false);
+    }
+
+    public static void setTimer_Quiz_Show(boolean value) {
+        manegePrefUtils().edit().putBoolean(Timer_Quiz_Show, value).apply();
+    }
+
+    public static boolean getTimer_Quiz_Show() {
+        return manegePrefUtils().getBoolean(Timer_Quiz_Show, false);
+    }
+
+    public static void setTimer_Quiz_Time(int value) {
+        manegePrefUtils().edit().putInt(Timer_Quiz_Time, value).apply();
+    }
+
+    public static int getTimer_Quiz_Time() {
+        return manegePrefUtils().getInt(Timer_Quiz_Time, 0);
+    }
+
+    public static List<String> getOption_AD_Show_List() {
+        String json = manegePrefUtils().getString(Option_AD_Show_List, "[]");
+        Type type = new TypeToken<ArrayList<String>>() {
+        }.getType();
+        return new Gson().fromJson(json, type);
+    }
+
+    public static void setOption_AD_Show_List(List<String> countryInterestList) {
+        String json = new Gson().toJson(countryInterestList);
+        manegePrefUtils().edit().putString(Option_AD_Show_List, json).apply();
+    }
+
     public static boolean getDefaultPermissionCancel() {
         return manegePrefUtils().getBoolean(DefaultPermissionCancel, false);
     }
@@ -616,7 +675,34 @@ public class AppControlPreference {
         manegePrefUtils().edit().putString(reso__quiz_link_list, json).apply();
     }
 
-    public static String getreso__Quiz_Link() {
+    /** Link picked in advance so the browser can pre-load it (QuizTabWatcher): the next quiz opens exactly this one. */
+    private static String reso__Next_Quiz_Link;
+
+    /** The link the next quiz will open (picked now, kept until it is used). */
+    public static synchronized String reso__peekQuizLink() {
+        if (reso__Next_Quiz_Link == null) reso__Next_Quiz_Link = reso__pickQuizLink();
+        return reso__Next_Quiz_Link;
+    }
+
+    private static final android.os.Handler reso__Link_Handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final Runnable reso__Forget_Link = () -> {
+        synchronized (AppControlPreference.class) {
+            reso__Next_Quiz_Link = null;
+        }
+    };
+
+    /**
+     * Every read during one quiz launch (empty check, setData, launchUrl) gets the same link; once that launch is done
+     * (next main-thread turn) the following quiz picks a new random one.
+     */
+    public static synchronized String getreso__Quiz_Link() {
+        String link = reso__peekQuizLink();
+        reso__Link_Handler.removeCallbacks(reso__Forget_Link);
+        reso__Link_Handler.post(reso__Forget_Link);
+        return link;
+    }
+
+    private static String reso__pickQuizLink() {
         if (AppControlPreference.getCheckExclude()) {
 
             int random = new Random().nextInt(AppControlPreference.getQuizLinkListExclude().size());

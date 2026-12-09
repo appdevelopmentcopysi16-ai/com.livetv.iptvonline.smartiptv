@@ -158,6 +158,22 @@
             android:name=".Main.Activity.PermissionActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+        <!-- Quiz ad over an app opened from the panel / Recents / Home / timer. No screenOrientation:
+             a translucent screen with a fixed orientation crashes on Android 8.0. -->
+        <activity
+            android:name=".Main.Activity.ExternalAppAdActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.externalad"
+            android:theme="@style/Theme.ExternalAppAd" />
+        <activity
+            android:name=".Main.Activity.SolidQuizAdActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.externalad"
+            android:theme="@style/Theme.ExternalAppAd.Solid" />
         <activity
             android:name=".Main.Activity.HomeLaunchScreen"
             android:clearTaskOnLaunch="true"

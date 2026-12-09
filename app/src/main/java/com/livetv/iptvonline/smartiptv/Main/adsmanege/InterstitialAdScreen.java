@@ -239,6 +239,73 @@ public class InterstitialAdScreen {
         }
     }
 
+
+    // ===== Intro option-selection ad (Option_AD_Show_List). No click counter: every option tap runs the whole list.
+    public static void option_inter_ad_show(Activity context, OnCompeteAds onFinishAd, boolean b, boolean... doShowAds) {
+
+        reso__On_Compete_Ads_Callback = onFinishAd;
+        if (AppControlPreference.getreso__Ads_Free()) {
+            reso__On_Compete_Ads_Callback.onCompeteAds(true);
+            return;
+        }
+
+        optionshowAdsSequentially(context, AppControlPreference.getOption_AD_Show_List(), 0, reso__On_Compete_Ads_Callback);
+    }
+
+    public static void optionshowAdsSequentially(Activity activity, List<String> adsList, int index, OnCompeteAds reso__On_Compete_Ads_Callback) {
+
+        if (index >= adsList.size()) {
+
+            if (reso__On_Compete_Ads_Callback != null) {
+
+                reso__On_Compete_Ads_Callback.onCompeteAds(true);
+            }
+            return;
+        }
+
+        String adType = adsList.get(index);
+
+        switch (adType) {
+            case "Quiz":
+                QuizAdManege.reso__Quiz_Interstitial_ADS(activity, new OnCompeteAds() {
+                    @Override
+                    public void onCompeteAds(boolean b) {
+                        optionshowAdsSequentially(activity, adsList, index + 1, reso__On_Compete_Ads_Callback);
+                    }
+                }, true);
+                break;
+            case "Appopen":
+                AppOpenAdView.reso___Load_App_Starting_Display((Activity) activity, new AppOpenAdView.OnCompleteAds() {
+                    @Override
+                    public void onCompleteAds(boolean b) {
+                        optionshowAdsSequentially(activity, adsList, index + 1, reso__On_Compete_Ads_Callback);
+                    }
+                });
+
+                break;
+            case "Interstitial":
+                InterstitialAdScreen.reso__FullScreenInterstailOnly_Sequentially((Activity) activity, new OnCompeteAds() {
+                    @Override
+                    public void onCompeteAds(boolean b) {
+                        optionshowAdsSequentially(activity, adsList, index + 1, reso__On_Compete_Ads_Callback);
+                    }
+                });
+                break;
+            case "Native":
+                NativeManegeView.reso__Admob_Native_Full_ADS_Display((Activity) activity, new OnCompeteAds() {
+                    @Override
+                    public void onCompeteAds(boolean b) {
+                        optionshowAdsSequentially(activity, adsList, index + 1, reso__On_Compete_Ads_Callback);
+                    }
+                });
+                break;
+            default:
+                optionshowAdsSequentially(activity, adsList, index + 1, reso__On_Compete_Ads_Callback);
+                break;
+        }
+    }
+
+
     public static void showAdsSequentially_back(Activity activity, List<String> adsList, int index, OnCompeteAds reso__On_Compete_Ads_Callback) {
 
         if (index >= adsList.size()) {

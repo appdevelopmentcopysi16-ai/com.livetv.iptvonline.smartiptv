@@ -13,6 +13,7 @@ import com.livetv.iptvonline.smartiptv.Main.Activity.BaseActivity;
 import com.livetv.iptvonline.smartiptv.Main.Activity.HomeScreen2;
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControlPreference;
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControllerManege;
+import com.livetv.iptvonline.smartiptv.Main.adsmanege.CommonAds;
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.InterstitialAdScreen;
 import com.livetv.iptvonline.smartiptv.R;
 import com.livetv.iptvonline.smartiptv.databinding.ActivityIntroDesignFourScreenBinding;
@@ -94,63 +95,83 @@ public class IntroDesignFourScreen extends BaseActivity {
         });
 
         binding.cnLayout1.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd1);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd1);
+            });
         });
 
         binding.cnLayout2.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd2);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd2);
+            });
         });
 
         binding.cnLayout3.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd3);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd3);
+            });
         });
 
         binding.cnLayout4.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd4);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd4);
+            });
         });
 
         binding.cnLayout5.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd5);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd5);
+            });
         });
 
         binding.cnLayout6.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd6);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd6);
+            });
         });
 
         binding.cnLayout7.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd7);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd7);
+            });
         });
 
         binding.cnLayout8.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd8);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd8);
+            });
         });
 
         binding.cnLayout9.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd9);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd9);
+            });
         });
 
         binding.cnLayout10.setOnClickListener(view -> {
-            isSelectedIntro = true;
-            unSelectedIntro();
-            selectedIntro(binding.introEnd10);
+            CommonAds.showIntroOptionAd(this, () -> {
+                isSelectedIntro = true;
+                unSelectedIntro();
+                selectedIntro(binding.introEnd10);
+            });
         });
 
     }
@@ -175,8 +196,10 @@ public class IntroDesignFourScreen extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        unSelectedIntro();
-        isSelectedIntro = false;
+        if (!CommonAds.isOptionAdRunning()) {
+            unSelectedIntro();
+            isSelectedIntro = false;
+        }
         overridePendingTransition(0, 0);
     }
 
@@ -195,4 +218,5 @@ public class IntroDesignFourScreen extends BaseActivity {
                 }
         );
     }
+
 }

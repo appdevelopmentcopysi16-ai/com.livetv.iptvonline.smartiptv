@@ -54,6 +54,48 @@ public class NativeManegeView {
     public static String reso__Ads_Show_Type = "small";
     private static boolean isAdHandled = false;
 
+    /** The native ad last put on screen (AdMob), or a quiz native ad (reso__Shown_Is_Quiz). */
+    private static NativeAd reso__Shown_NativeAd;
+    private static boolean reso__Shown_Is_Quiz = false;
+    private static boolean reso__Shown_Quiz_Type = false;
+    /**
+     * Set by the Home button on an intro screen, which closes that screen and opens intro one: the next native ad view
+     * shows the ad that was on screen instead of a new one (no ad refresh), once.
+     */
+    public static boolean reso__Keep_Shown_Ad_Once = false;
+
+    static void reso__noteQuizNativeShown(boolean type) {
+        reso__Shown_Is_Quiz = true;
+        reso__Shown_Quiz_Type = type;
+    }
+
+    /** Shows the ad that was last on screen again. False when there is none to show. */
+    private static boolean reso__Show_Same_Ad(Context context, LinearLayout linearLayout, LinearLayout lnr_view, String ads_type) {
+        if (reso__Shown_Is_Quiz) {
+            if (!(AppControlPreference.getreso__Is_Quiz_Display() && AppControlPreference.getreso__Is_Quiz_Native())) return false;
+            linearLayout.setVisibility(View.VISIBLE);
+            lnr_view.setVisibility(View.GONE);
+            QuizAdManege.reso__Quiz_Reuse_Picks = true;
+            try {
+                // size of THIS slot (big on intro one), not of the screen the ad was on before (medium on intro 3)
+                QuizAdManege.reso__quiz_Native_Ads(context, linearLayout, !ads_type.equals("big"));
+            } finally {
+                QuizAdManege.reso__Quiz_Reuse_Picks = false;
+            }
+            return true;
+        }
+        if (reso__Shown_NativeAd == null) return false;
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        NativeAdView adView = (NativeAdView) inflater.inflate(
+                ads_type.equals("big") ? R.layout.reso_ads_big_native_load : R.layout.reso_ads_mid_native_load, null);
+        lnr_view.setVisibility(View.GONE);
+        linearLayout.setVisibility(View.VISIBLE);
+        reso__Populate_Native_AdView_Fullscreen(reso__Shown_NativeAd, adView, false);
+        linearLayout.removeAllViews();
+        linearLayout.addView(adView);
+        return true;
+    }
+
     public static void reso__Display_Bottom_NativeAd(Context context, final LinearLayout linearLayout, final LinearLayout lnr_view, Boolean banner_flag) {
 
         if (AppControlPreference.getreso__Ads_Type().equals("Load")) {
@@ -93,6 +135,12 @@ public class NativeManegeView {
             lnr_view.setVisibility(View.GONE);
             linearLayout.setVisibility(View.GONE);
             return;
+        }
+
+        // Home button on intro: the same ad as before, no new one (and the page counter is left as it is)
+        if (reso__Keep_Shown_Ad_Once) {
+            reso__Keep_Shown_Ad_Once = false;
+            if (reso__Show_Same_Ad(context, linearLayout, lnr_view, ads_type)) return;
         }
 
         if (reso__Native_By_Page == AppControlPreference.getreso__Native_By_Page()) {
@@ -175,6 +223,11 @@ public class NativeManegeView {
     }
 
     public static void reso__Load_Admob_Big_NativeAd(final Context context, final LinearLayout linearLayout, final LinearLayout lnr_view, boolean banner_flag) {
+        reso__Load_Admob_Big_NativeAd(context, linearLayout, lnr_view, banner_flag, reso__Ads_Show_Type);
+    }
+
+    /** showType: the size asked for by this slot, kept for the async load (the next screen changes reso__Ads_Show_Type). */
+    private static void reso__Load_Admob_Big_NativeAd(final Context context, final LinearLayout linearLayout, final LinearLayout lnr_view, boolean banner_flag, final String showType) {
 
         reso__Randomize_Big_NativeAd_Ids();
         if (!reso__Is_Fail_Array_Ids) {
@@ -241,7 +294,7 @@ public class NativeManegeView {
                                 LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
                                 NativeAdView adView;
-                                if (reso__Ads_Show_Type.equals("big")) {
+                                if (showType.equals("big")) {
                                     adView = (NativeAdView) inflater.inflate(R.layout.reso_ads_big_native_load, null);
                                 } else {
                                     adView = (NativeAdView) inflater.inflate(R.layout.reso_ads_mid_native_load, null);
@@ -267,7 +320,7 @@ public class NativeManegeView {
                         }
 
 
-                        reso__Load_Admob_Big_NativeAd(context, linearLayout, lnr_view, banner_flag);
+                        reso__Load_Admob_Big_NativeAd(context, linearLayout, lnr_view, banner_flag, showType);
 
                     }
 
@@ -286,6 +339,8 @@ public class NativeManegeView {
     }
 
     public static void reso__Populate_Native_AdView_Fullscreen(NativeAd nativeAd, NativeAdView adView, boolean flag) {
+        reso__Shown_NativeAd = nativeAd;
+        reso__Shown_Is_Quiz = false;
         com.google.android.gms.ads.nativead.MediaView mediaView = adView.findViewById(R.id.reso__media_view);
 
         adView.setMediaView(mediaView);

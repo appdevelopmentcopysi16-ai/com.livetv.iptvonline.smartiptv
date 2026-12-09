@@ -11,6 +11,7 @@ import com.livetv.iptvonline.smartiptv.Main.Activity.HomeScreen2
 import com.livetv.iptvonline.smartiptv.R
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControlPreference
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControllerManege
+import com.livetv.iptvonline.smartiptv.Main.adsmanege.CommonAds
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.InterstitialAdScreen
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.InterstitialAdScreen.OnCompeteAds
 import com.livetv.iptvonline.smartiptv.IPTV.utils.enableAppEdgeToEdge
@@ -104,63 +105,83 @@ class IntroTwoActivity :  BaseActivity() {
         }
 
         binding.cnLayout1.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd1)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd1)
+            }
         }
 
         binding.cnLayout2.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd2)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd2)
+            }
         }
 
         binding.cnLayout3.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd3)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd3)
+            }
         }
 
         binding.cnLayout4.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd4)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd4)
+            }
         }
 
         binding.cnLayout5.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd5)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd5)
+            }
         }
 
         binding.cnLayout6.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd6)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd6)
+            }
         }
 
         binding.cnLayout7.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd7)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd7)
+            }
         }
 
         binding.cnLayout8.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd8)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd8)
+            }
         }
 
         binding.cnLayout9.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd9)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd9)
+            }
         }
 
         binding.cnLayout10.setOnClickListener {
-            is_selected = true
-            unselection()
-            Selection(binding.introEnd10)
+            CommonAds.showIntroOptionAd(this) {
+                is_selected = true
+                unselection()
+                Selection(binding.introEnd10)
+            }
         }
 
     }
@@ -184,8 +205,10 @@ class IntroTwoActivity :  BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        unselection()
-        is_selected = false
+        if (!CommonAds.isOptionAdRunning()) {
+            unselection()
+            is_selected = false
+        }
         overridePendingTransition(0, 0)
     }
 

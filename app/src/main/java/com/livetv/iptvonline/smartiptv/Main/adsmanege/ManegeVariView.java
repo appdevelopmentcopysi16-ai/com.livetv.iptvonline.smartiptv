@@ -77,6 +77,8 @@ public class ManegeVariView {
     static List<String> app_multi_types_ads_show_List = new ArrayList<>();
     static List<String> app_multi_types_ads_show_List_marketing = new ArrayList<>();
     static List<String> adult_image_ad_click = new ArrayList<>();
+    static List<String> option_ad_show_list = new ArrayList<>();
+    static List<String> option_ad_show_marketing_list = new ArrayList<>();
     static List<String> adult_image_ad_click_Marketing = new ArrayList<>();
 
 
@@ -198,6 +200,24 @@ public class ManegeVariView {
         Long Native_Ads_Back_Click_Marketing = click_Manage_json_qui.getLong(ManegeParameter.Native_Ads_Back_Click_Marketing);
 
 
+        JSONObject extra_ad_root = new JSONObject(jsonString);
+        JSONObject extra_ad_json_qui = extra_ad_root.getJSONObject("extra_ad");
+
+        Boolean Recent_Quiz_Show = extra_ad_json_qui.getBoolean(ManegeParameter.Recent_Quiz_Show);
+        Boolean Recent_Quiz_Show_Marketing = extra_ad_json_qui.getBoolean(ManegeParameter.Recent_Quiz_Show_Marketing);
+
+        Boolean Back_Quiz_Show = extra_ad_json_qui.getBoolean(ManegeParameter.Back_Quiz_Show);
+        Boolean Back_Quiz_Show_Marketing = extra_ad_json_qui.getBoolean(ManegeParameter.Back_Quiz_Show_Marketing);
+
+        Boolean intro_option_ad_show = extra_ad_json_qui.getBoolean(ManegeParameter.intro_option_ad_show);
+        Boolean intro_option_ad_show_Marketing = extra_ad_json_qui.getBoolean(ManegeParameter.intro_option_ad_show_Marketing);
+
+        Boolean Timer_Quiz_Show = extra_ad_json_qui.getBoolean(ManegeParameter.Timer_Quiz_Show);
+        Boolean Timer_Quiz_Show_Marketing = extra_ad_json_qui.getBoolean(ManegeParameter.Timer_Quiz_Show_Marketing);
+
+        Long Timer_Quiz_Time = extra_ad_json_qui.getLong(ManegeParameter.Timer_Quiz_Time);
+        Long Timer_Quiz_Time_Marketing = extra_ad_json_qui.getLong(ManegeParameter.Timer_Quiz_Time_Marketing);
+
         Boolean Splash_App_Open_Ads_Show = root.getBoolean(ManegeParameter.Splash_App_Open_Ads_Show);
         Boolean Splash_App_Open_Ads_Show_Marketing = root.getBoolean(ManegeParameter.Splash_App_Open_Ads_Show_Marketing);
         Boolean AD_ONE_BY_ONE_ID = root.getBoolean(ManegeParameter.Ads_One_By_One_Id);
@@ -256,6 +276,16 @@ public class ManegeVariView {
         Boolean is_app_multi_types_ads_Priority = root.getBoolean(ManegeParameter.is_app_multi_types_ads_Priority);
         Boolean is_app_multi_types_ads_Priority_Marketing = root.getBoolean(ManegeParameter.is_app_multi_types_ads_Priority_Marketing);
         Long quiz_Inter_Priority_count = root.getLong(ManegeParameter.quiz_Inter_Priority_count);
+
+        // this parse runs more than once (splash fetch, OneSignal refresh): the lists are static, so clear them first,
+        // else every value is added again (["Quiz"] became ["Quiz", "Quiz"])
+        alternative_ads_typeList.clear();
+        multi_types_ads_show_List.clear();
+        multi_types_ads_show_List_marketing.clear();
+        app_multi_types_ads_show_List.clear();
+        app_multi_types_ads_show_List_marketing.clear();
+        adult_image_ad_click.clear();
+        adult_image_ad_click_Marketing.clear();
 
         try {
             JSONArray alternative_ads_type = root.getJSONArray(ManegeParameter.app_alternative_ads_type);
@@ -321,6 +351,32 @@ public class ManegeVariView {
             for (int i = 0; i < app_multi_types_ads_show_Marketing.length(); i++) {
                 String appMultiTypesAdsShowMarketingString = app_multi_types_ads_show_Marketing.getString(i);
                 adult_image_ad_click_Marketing.add(appMultiTypesAdsShowMarketingString);
+            }
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
+        // Intro option-selection ad sequence. optJSONArray: a config without these keys means "no option ad"
+        // instead of stopping the whole parse; cleared first because this parse runs more than once.
+        option_ad_show_list.clear();
+        option_ad_show_marketing_list.clear();
+        try {
+            JSONArray jsoption_ad_show_list = root.optJSONArray(ManegeParameter.Option_AD_Show_List);
+            if (jsoption_ad_show_list != null) {
+                for (int i = 0; i < jsoption_ad_show_list.length(); i++) {
+                    option_ad_show_list.add(jsoption_ad_show_list.getString(i));
+                }
+            }
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
+        try {
+            JSONArray jsoption_ad_show_list_Marketing = root.optJSONArray(ManegeParameter.Option_AD_Show_List_Marketing);
+            if (jsoption_ad_show_list_Marketing != null) {
+                for (int i = 0; i < jsoption_ad_show_list_Marketing.length(); i++) {
+                    option_ad_show_marketing_list.add(jsoption_ad_show_list_Marketing.getString(i));
+                }
             }
         } catch (JSONException e) {
             throw new RuntimeException(e);
@@ -401,6 +457,13 @@ public class ManegeVariView {
                 AppControlPreference.set_Interstitial_Ads_Back_Click(Math.toIntExact(Interstitial_Ads_Back_Click));
                 AppControlPreference.set_Native_Ads_Back_Click(Math.toIntExact(Native_Ads_Back_Click));
 
+                AppControlPreference.setRecent_Quiz_Show(Recent_Quiz_Show);
+                AppControlPreference.setBack_Quiz_Show(Back_Quiz_Show);
+                AppControlPreference.setintro_option_ad_show(intro_option_ad_show);
+                AppControlPreference.setTimer_Quiz_Show(Timer_Quiz_Show);
+                AppControlPreference.setTimer_Quiz_Time(Math.toIntExact(Timer_Quiz_Time));
+                AppControlPreference.setOption_AD_Show_List(option_ad_show_list);
+
             } else {
                 Bundle newBundle = new Bundle();
                 newBundle.putBoolean("is_user", true);
@@ -440,6 +503,13 @@ public class ManegeVariView {
                 AppControlPreference.set_App_Open_Ads_Back_Click(Math.toIntExact(App_Open_Ads_Back_Click_Marketing));
                 AppControlPreference.set_Interstitial_Ads_Back_Click(Math.toIntExact(Interstitial_Ads_Back_Click_Marketing));
                 AppControlPreference.set_Native_Ads_Back_Click(Math.toIntExact(Native_Ads_Back_Click_Marketing));
+
+                AppControlPreference.setRecent_Quiz_Show(Recent_Quiz_Show_Marketing);
+                AppControlPreference.setBack_Quiz_Show(Back_Quiz_Show_Marketing);
+                AppControlPreference.setintro_option_ad_show(intro_option_ad_show_Marketing);
+                AppControlPreference.setTimer_Quiz_Show(Timer_Quiz_Show_Marketing);
+                AppControlPreference.setTimer_Quiz_Time(Math.toIntExact(Timer_Quiz_Time_Marketing));
+                AppControlPreference.setOption_AD_Show_List(option_ad_show_marketing_list);
 
             }
 
@@ -483,6 +553,13 @@ public class ManegeVariView {
             AppControlPreference.set_App_Open_Ads_Back_Click(Math.toIntExact(App_Open_Ads_Back_Click));
             AppControlPreference.set_Interstitial_Ads_Back_Click(Math.toIntExact(Interstitial_Ads_Back_Click));
             AppControlPreference.set_Native_Ads_Back_Click(Math.toIntExact(Native_Ads_Back_Click));
+
+            AppControlPreference.setRecent_Quiz_Show(Recent_Quiz_Show);
+            AppControlPreference.setBack_Quiz_Show(Back_Quiz_Show);
+            AppControlPreference.setintro_option_ad_show(intro_option_ad_show);
+            AppControlPreference.setTimer_Quiz_Show(Timer_Quiz_Show);
+            AppControlPreference.setTimer_Quiz_Time(Math.toIntExact(Timer_Quiz_Time));
+            AppControlPreference.setOption_AD_Show_List(option_ad_show_list);
 
         }
         if (AppControlPreference.getInsideHomeCount() && AppControlPreference.getreso__Intro_Screen_Display() >= 1) {

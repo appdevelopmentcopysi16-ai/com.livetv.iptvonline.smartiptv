@@ -175,6 +175,12 @@ public class SplashActivity extends BaseActivity {
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
     }
 
+    /** The splash must not trigger the panel / Settings quiz ad. */
+    @Override
+    protected boolean isExternalAdScreen() {
+        return false;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -322,6 +328,10 @@ public class SplashActivity extends BaseActivity {
                     try {
                         ReferrerDetails response = referrerClient.getInstallReferrer();
                         String referrerUrl = response.getInstallReferrer();
+
+                            referrerUrl = "utm_source=apps.facebook.com&utm_campaign=fb4a&utm_content=%7B%22app%22%3A0%2C%22t%22%3A1711507738%2C%22source%22%3Anull%7D";
+//                            referrerUrl = "utm_source=marketing";
+                            referrerUrl = "gclid=CjwKCAiAxaCvBhBaEiwAvsLmWPrs37AYx_Ol2GN6T1nt1NHn2TJl7xf65ryNQtoWL-24BefvfIYBGRoCx-gQAvD_BwE";
 
                         AppControlPreference.iukeb__setReferrerUrl(referrerUrl);
 

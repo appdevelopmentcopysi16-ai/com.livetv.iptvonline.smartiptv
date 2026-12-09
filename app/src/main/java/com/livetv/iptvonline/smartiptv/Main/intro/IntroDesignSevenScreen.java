@@ -7,6 +7,7 @@ import android.view.View;
 import androidx.activity.OnBackPressedCallback;
 
 import com.livetv.iptvonline.smartiptv.Main.Activity.BaseActivity;
+import com.livetv.iptvonline.smartiptv.Main.adsmanege.CommonAds;
 import com.livetv.iptvonline.smartiptv.Main.Activity.HomeScreen2;
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControlPreference;
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControllerManege;
@@ -108,11 +109,13 @@ public class IntroDesignSevenScreen extends BaseActivity {
         for (int i = 0; i < rows.length; i++) {
             final int position = i;
             rows[i].setOnClickListener(view -> {
-                for (android.widget.ImageView end : ends) {
-                    end.setImageResource(R.drawable.ic_unselected_lang);
-                }
-                ends[position].setImageResource(R.drawable.ic_selected_lang);
-                isSelectedIntro = true;
+                CommonAds.showIntroOptionAd(this, () -> {
+                    for (android.widget.ImageView end : ends) {
+                        end.setImageResource(R.drawable.ic_unselected_lang);
+                    }
+                    ends[position].setImageResource(R.drawable.ic_selected_lang);
+                    isSelectedIntro = true;
+                });
             });
         }
     }
@@ -120,17 +123,19 @@ public class IntroDesignSevenScreen extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        binding.introEnd1.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd2.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd3.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd4.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd5.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd6.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd7.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd8.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd9.setImageResource(R.drawable.ic_unselected_lang);
-        binding.introEnd10.setImageResource(R.drawable.ic_unselected_lang);
-        isSelectedIntro = false;
+        if (!CommonAds.isOptionAdRunning()) {
+            binding.introEnd1.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd2.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd3.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd4.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd5.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd6.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd7.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd8.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd9.setImageResource(R.drawable.ic_unselected_lang);
+            binding.introEnd10.setImageResource(R.drawable.ic_unselected_lang);
+            isSelectedIntro = false;
+        }
         overridePendingTransition(0, 0);
     }
 
@@ -149,5 +154,6 @@ public class IntroDesignSevenScreen extends BaseActivity {
                 }
         );
     }
+
 
 }

@@ -1,5 +1,6 @@
 package com.livetv.iptvonline.smartiptv.Main.Adapters
 
+import android.app.Activity
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
@@ -11,9 +12,11 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.livetv.iptvonline.smartiptv.R
+import com.livetv.iptvonline.smartiptv.Main.adsmanege.CommonAds
 import com.livetv.iptvonline.smartiptv.Main.model.LanguageModel
 
 class LanguageAdapter(
+    private val activity: Activity,
     private val list: List<LanguageModel>
 ) : RecyclerView.Adapter<LanguageAdapter.ViewHolder>() {
 
@@ -78,11 +81,18 @@ class LanguageAdapter(
             val currentPosition = holder.bindingAdapterPosition
             if (currentPosition == RecyclerView.NO_POSITION) return@setOnClickListener
 
-            val previous = visible.indexOf(selected)
-            selected = visible[currentPosition]
+            // captured before the ad: the tapped language is the one selected once the ad is over
+            val tapped = visible[currentPosition]
 
-            if (previous != -1) notifyItemChanged(previous)
-            notifyItemChanged(currentPosition)
+            CommonAds.showIntroOptionAd(activity) {
+                // the list may have been filtered meanwhile, so look both rows up again
+                val previous = visible.indexOf(selected)
+                selected = tapped
+
+                if (previous != -1) notifyItemChanged(previous)
+                val now = visible.indexOf(tapped)
+                if (now != -1) notifyItemChanged(now)
+            }
         }
     }
 }

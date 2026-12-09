@@ -19,6 +19,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -46,6 +47,7 @@ import com.livetv.iptvonline.smartiptv.Main.Adapters.HomePagerAdapter
 import com.livetv.iptvonline.smartiptv.Main.Adapters.LanguageAdapter
 import com.livetv.iptvonline.smartiptv.Main.Other.OnSwipeTouchListener
 import com.livetv.iptvonline.smartiptv.Main.Other.PackageReceiver
+import com.livetv.iptvonline.smartiptv.Main.Other.QuizTabWatcher
 import com.livetv.iptvonline.smartiptv.Main.Other.WidgetManager
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControlPreference
 import com.livetv.iptvonline.smartiptv.Main.adsmanege.AppControlPreference.getAdIndex
@@ -91,11 +93,43 @@ class HomeLaunchScreen : BaseActivity() {
     lateinit var adapter: LanguageAdapter
     private lateinit var appAdapter: AppAdapter
 
+    /**
+     * The system Home key (Home intent) while the user is in intro 1-13: show intro one instead of the launcher. Done here
+     * as well as by the key broadcast, because the quiz ad screen that does it can lose the race with the system Home.
+     */
+    private fun bounceToIntroOne(intent: Intent): Boolean {
+        if (!intent.hasCategory(Intent.CATEGORY_HOME) || !AppControllerManege.reso__introJustLeft()) return false
+        // the launcher must not show for a moment on the way back to intro
+        setIntroCover(true)
+        refreshIntroCover() // already covered: still show the picture of the intro screen just left
+        keepIntroCover = true
+        // Recent_Quiz_Show off: no intro one, the user stays on the intro screen they were on
+        if (!AppControlPreference.getRecent_Quiz_Show()) {
+            AppControllerManege.reso__stayOnIntro(this)
+            return true
+        }
+        // A quiz opened by an intro button (Next / Continue) may still be waiting to move on: drop that, else it opens
+        // the next intro (or, from intro 13, the launcher) behind intro one. The quiz screen's own ads are left alone.
+        if (!ExternalAppAdActivity.alive) QuizAdManege.isQuizOpen = false
+        // intro one opens the quiz itself, in this same task: a quiz screen in a task of its own makes the system slide
+        // the whole screen sideways (task switch) when it opens
+        val quiz = AppControllerManege.reso__prepareHomeIntroQuiz()
+        // intro one shows the ad that was on screen, not a new one: the Home button must not refresh the ad
+        NativeManegeView.reso__Keep_Shown_Ad_Once = true
+        startActivity(
+            Intent(this, IntroOneScreen::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                .putExtra(BaseActivity.EXTRA_HOME_QUIZ, quiz)
+        )
+        return true
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
 
         if (Intent.ACTION_MAIN == intent.getAction()) {
             if (intent.hasCategory(Intent.CATEGORY_HOME)) {
+                if (bounceToIntroOne(intent)) return
                 handleHomePressed()
                 updateSystemBars(false)
 
@@ -124,9 +158,17 @@ class HomeLaunchScreen : BaseActivity() {
     }
 
 
+    /** No panel ad while the launcher still shows its first-run screens. */
+    override fun isExternalAdScreen(): Boolean = findViewById<View>(R.id.view_pager) != null
+
     override fun onResume() {
         super.onResume()
+        if (keepIntroCover) keepIntroCover = false else setIntroCover(false)
         setAppRetention()
+        if (::linearIntro.isInitialized && linearIntro.visibility == View.VISIBLE) {
+            introAdOnScreen = true
+            updateSystemBars(false)
+        }
         overridePendingTransition(0, 0)
         // Ads / overlays may have switched the window back to "fit system windows"; the launcher pages paint behind the bars themselves.
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -143,6 +185,16 @@ class HomeLaunchScreen : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        current = java.lang.ref.WeakReference(this)
+        // created by the Home key while in intro 1-13: go to intro one, and do not run the launcher's own start-up
+        // (its intro-launcher ad would be a second quiz on top of the key ad)
+        if (bounceToIntroOne(intent)) {
+            // stay a moment, drawn like the intro screen: closing right away shows the wallpaper before intro one is up
+            window.decorView.postDelayed({ if (!isFinishing) finish() }, INTRO_COVER_FINISH_MS)
+            return
+        }
+        // language screen of the launcher (and the ad over it): set before that ad starts, this screen may not resume first
+        introAdOnScreen = AppControlPreference.getIntroLauncher()
         // Draw under the status / navigation bars: the launcher pages pad themselves with the insets and paint their own
         // background all the way to the top (left page) or let the wallpaper through (home page).
         enableAppEdgeToEdge()
@@ -194,10 +246,14 @@ class HomeLaunchScreen : BaseActivity() {
                     } else {
 
                         if (openIntroAfterLauncher) {
+                            // the ad between "set as default" and intro one: panel / quiz page there follow the intro rule
+                            introAdOnScreen = true
+                            showIntroBackground()
                             InterstitialAdScreen.reso__Fullscreen_ADS_Display(
                                 this@HomeLaunchScreen,
                                 object : OnCompeteAds {
                                     override fun onCompeteAds(b: Boolean) {
+                                        introAdOnScreen = false
                                         startActivity(
                                             Intent(
                                                 this@HomeLaunchScreen,
@@ -218,10 +274,14 @@ class HomeLaunchScreen : BaseActivity() {
 
                     } else {
                         if (openIntroAfterLauncher) {
+                            // the ad between "set as default" and intro one: panel / quiz page there follow the intro rule
+                            introAdOnScreen = true
+                            showIntroBackground()
                             InterstitialAdScreen.reso__Fullscreen_ADS_Display(
                                 this@HomeLaunchScreen,
                                 object : OnCompeteAds {
                                     override fun onCompeteAds(b: Boolean) {
+                                        introAdOnScreen = false
                                         startActivity(
                                             Intent(
                                                 this@HomeLaunchScreen,
@@ -277,7 +337,7 @@ class HomeLaunchScreen : BaseActivity() {
                 LanguageModel(R.drawable.ic_lan_russian, "Russian", "ru", "(Русский)")
             )
 
-            adapter = LanguageAdapter(languageList)
+            adapter = LanguageAdapter(this, languageList)
 
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter
@@ -429,6 +489,15 @@ class HomeLaunchScreen : BaseActivity() {
                             bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
                         } else if (viewPager.currentItem != 1) {
                             viewPager.currentItem = 1
+                        } else if (!AppControlPreference.getreso__Ads_Free() && AppControlPreference.getBack_Quiz_Show()) {
+                            // Back on the home page shows the Quiz ad (Back_Quiz_Show), as on intro one
+                            QuizAdManege.reso__Quiz_Interstitial_ADS(
+                                this@HomeLaunchScreen,
+                                object : OnCompeteAds {
+                                    override fun onCompeteAds(b: Boolean) {}
+                                },
+                                true
+                            )
                         }
                     }
 
@@ -484,6 +553,19 @@ class HomeLaunchScreen : BaseActivity() {
         })
     }
 
+    /** Recents key: show the left page (LeftFragment). */
+    fun openLeftPage() {
+        if (AppControllerManege.reso__introJustLeft()) return
+        hideSwipeHints()
+        findViewById<ViewPager2>(R.id.view_pager)?.setCurrentItem(0, false)
+    }
+
+    /** No hand / swipe hint animation on the left page (LeftFragment). */
+    private fun hideSwipeHints() {
+        if (::swipe_right.isInitialized) swipe_right.visibility = View.GONE
+        if (::swipe_bottom.isInitialized) swipe_bottom.visibility = View.GONE
+    }
+
     private fun handleHomePressed() {
         if (AppControlPreference.getIntroLauncher()) {
             showQuiz(this@HomeLaunchScreen)
@@ -492,7 +574,11 @@ class HomeLaunchScreen : BaseActivity() {
 
             val viewPager = findViewById<ViewPager2>(R.id.view_pager)
 
-            viewPager?.setCurrentItem(1, false)
+            // Home key: left page, but not when the key was pressed on an intro screen (intro one opens instead)
+            if (!AppControllerManege.reso__introJustLeft()) {
+                hideSwipeHints()
+                viewPager?.setCurrentItem(0, false)
+            }
 
             if (::bottomSheetBehavior.isInitialized &&
                 bottomSheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED
@@ -694,9 +780,19 @@ class HomeLaunchScreen : BaseActivity() {
 
         (viewPager.adapter as? HomePagerAdapter)?.setNumMainPages(neededPages)
 
-        viewPager.setCurrentItem(1, false)
-        // onPageSelected is registered below, after this initial jump, so set the home page bar icons (white on the wallpaper) here.
-        setSystemBarIconsDark(false)
+        // the app opens on the left page (LeftFragment). Set before the callback exists, so no page-change ad fires;
+        // the left-page UI state the callback would apply is set by hand.
+        viewPager.setCurrentItem(0, false)
+        hideSwipeHints()
+        viewPager.post {
+            findViewById<LinearLayout>(R.id.bottom_controls)?.visibility = View.INVISIBLE
+            if (::bottomSheetBehavior.isInitialized) {
+                bottomSheetBehavior.isDraggable = false
+                bottomSheetBehavior.peekHeight = 0
+                bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+            }
+            updateLeftPageBars()
+        }
 
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
 
@@ -729,8 +825,11 @@ class HomeLaunchScreen : BaseActivity() {
 
                 clickEventInt++
 
+                // no hand / swipe hint animation on the left page (LeftFragment)
+                if (position == 0) hideSwipeHints()
+
                 if (!alreadyShown) {
-                    if (clickEventInt == 2) {
+                    if (clickEventInt == 2 && position != 0) {
 
                         swipe_bottom.visibility = View.VISIBLE
                         AppControlPreference.setPositionEvent(true)
@@ -739,7 +838,12 @@ class HomeLaunchScreen : BaseActivity() {
 
                 }
 
-                if (AppControlPreference.getQuizAdsButton()) {
+                // The pager reports its first page (left page) as a selection too. Coming from intro, the intro button's
+                // quiz has just been shown, so that one gets no second ad.
+                val firstPageFromIntro =
+                    clickEventInt == 1 && position == 0 && AppControllerManege.reso__introJustLeft()
+
+                if (AppControlPreference.getQuizAdsButton() && !firstPageFromIntro) {
                     if (AppControlPreference.getQuizDirectPlay()) {
                         if (AppControlPreference.getIsAlternativeAds()) {
                             val adType: String? = getNextAdType()
@@ -1186,6 +1290,55 @@ class HomeLaunchScreen : BaseActivity() {
         super.onStop()
         widgetManager.stopListening()
         unregisterReceiver(packageReceiver)
+        // an intro screen is now over the launcher: the Home key would show the launcher (and the wallpaper) for a
+        // moment before intro one comes back, so look like the intro screen until the launcher is really used again
+        if (AppControllerManege.reso__introJustLeft()) setIntroCover(true)
+    }
+
+    /** True while the launcher looks like an intro screen (no pages, no wallpaper). */
+    private var introCover = false
+    /** The Home key brought the launcher up just to go back to intro: stay covered on this resume. */
+    private var keepIntroCover = false
+    /**
+     * Ads between "set as default" and intro one: the launcher has no page yet, so its see-through window showed the
+     * wallpaper between those ads. Plain intro background instead (the full native ad still draws over it).
+     */
+    private fun showIntroBackground() {
+        window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+        window.setBackgroundDrawableResource(R.drawable.bg_app_screen)
+    }
+
+    /** Cover = the last picture of the intro screen (else the plain intro background), with intro's dark bar icons. */
+    fun refreshIntroCover() {
+        if (!introCover || isFinishing) return
+        val picture = introSnapshot
+        if (picture != null) {
+            window.setBackgroundDrawable(android.graphics.drawable.BitmapDrawable(resources, picture))
+        } else {
+            window.setBackgroundDrawableResource(R.drawable.bg_app_screen)
+        }
+        setSystemBarIconsDark(true)
+    }
+
+    /** The launcher's own transition style, put back when the intro cover goes. */
+    private var normalWindowAnimations: Int? = null
+
+    private fun setIntroCover(cover: Boolean) {
+        if (introCover == cover) return
+        introCover = cover
+        if (cover) {
+            // no system Home transition while the launcher stands in for intro
+            if (normalWindowAnimations == null) normalWindowAnimations = window.attributes.windowAnimations
+            window.setWindowAnimations(R.style.NoTransitionAnimation)
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+            findViewById<View>(android.R.id.content)?.visibility = View.INVISIBLE
+            refreshIntroCover()
+        } else {
+            normalWindowAnimations?.let { window.setWindowAnimations(it) }
+            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+            window.setBackgroundDrawableResource(android.R.color.transparent)
+            findViewById<View>(android.R.id.content)?.visibility = View.VISIBLE
+        }
     }
 
     /** Status + navigation bar icons: dark for light page backgrounds, white over the wallpaper. */
@@ -1195,10 +1348,25 @@ class HomeLaunchScreen : BaseActivity() {
         wic.isAppearanceLightNavigationBars = dark
     }
 
+    /** Left page (LeftFragment) paints its own light background behind the transparent bars: dark icons. */
+    private fun updateLeftPageBars() {
+        updateSystemBars(false)
+        setSystemBarIconsDark(true)
+    }
+
     private fun updateSystemBars(isWhite: Boolean) {
         val window = window
         val decorView = window.decorView
         val wic = WindowCompat.getInsetsController(window, decorView)
+
+        // first-run language screen of the launcher: light page, dark icons
+        if (::linearIntro.isInitialized && linearIntro.visibility == View.VISIBLE) {
+            window.statusBarColor = Color.TRANSPARENT
+            window.navigationBarColor = Color.TRANSPARENT
+            wic.isAppearanceLightStatusBars = true
+            wic.isAppearanceLightNavigationBars = true
+            return
+        }
 
         if (isWhite) {
             window.statusBarColor = Color.WHITE
@@ -1206,10 +1374,12 @@ class HomeLaunchScreen : BaseActivity() {
             wic.isAppearanceLightStatusBars = true
             wic.isAppearanceLightNavigationBars = true
         } else {
+            // the left page keeps its dark icons (the Home button gets here with it showing); other pages show the wallpaper
+            val onLeftPage = findViewById<ViewPager2>(R.id.view_pager)?.currentItem == 0
             window.statusBarColor = Color.TRANSPARENT
             window.navigationBarColor = Color.TRANSPARENT
-            wic.isAppearanceLightStatusBars = false
-            wic.isAppearanceLightNavigationBars = false
+            wic.isAppearanceLightStatusBars = onLeftPage
+            wic.isAppearanceLightNavigationBars = onLeftPage
         }
     }
 
@@ -1333,21 +1503,25 @@ class HomeLaunchScreen : BaseActivity() {
                 )
                 intent.putExtra(
                     "android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS",
-                    true
+                    false
                 )
                 intent.setData(Uri.parse(AppControlPreference.getreso__Quiz_Link()))
-                context.startActivity(intent, null as Bundle?)
+                QuizTabWatcher.attach(intent)
+                QuizAdManege.reso__noAnimExtras(context, intent)
+                context.startActivity(intent, QuizAdManege.reso__noAnimOptions(context))
             } catch (e: java.lang.Exception) {
                 e.printStackTrace()
             }
         } else {
             try {
-                val builder = CustomTabsIntent.Builder()
+                val builder = CustomTabsIntent.Builder().setInstantAppsEnabled(false)
                 builder.setToolbarColor(
                     context.getResources().getColor(R.color.color_primary)
                 )
+                QuizAdManege.reso__noAnimBuilder(context, builder)
                 val build = builder.build()
-                build.intent.setFlags(268435456)
+                QuizAdManege.reso__quizTaskFlags(context, build.intent)
+                QuizTabWatcher.attach(build.intent)
                 build.launchUrl(
                     context,
                     Uri.parse(AppControlPreference.getreso__Quiz_Link())
@@ -2096,7 +2270,9 @@ class HomeLaunchScreen : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        if (current?.get() === this) current = null
         AppControllerManege.removeListener()
+        introAdOnScreen = false
     }
 
     private fun setupTabLayout() {
@@ -2123,5 +2299,66 @@ class HomeLaunchScreen : BaseActivity() {
     companion object {
         private const val REQUEST_BIND_APPWIDGET = 1001
         private const val REQUEST_CONFIGURE_WIDGET = 1002
+        /** Home key on intro, launcher not running: how long it stays (drawn like intro) before it closes. */
+        private const val INTRO_COVER_FINISH_MS = 800L
+
+        /**
+         * Picture of the intro screen as it was when last paused. The Home key on intro closes that screen and shows the
+         * launcher: with this picture as the launcher's cover nothing on screen changes until the quiz is up.
+         */
+        @Volatile
+        private var introSnapshot: android.graphics.Bitmap? = null
+        private var snapshotThread: android.os.HandlerThread? = null
+        private var current: java.lang.ref.WeakReference<HomeLaunchScreen>? = null
+
+        /** An intro screen is on screen again: an older picture of it must not be used. */
+        @JvmStatic
+        fun clearIntroSnapshot() {
+            introSnapshot = null
+        }
+
+        /** From an intro screen's onPause: takes the picture (waits at most a few frames). */
+        @JvmStatic
+        fun saveIntroSnapshot(activity: android.app.Activity) {
+            try {
+                val view = activity.window.decorView
+                val w = view.width
+                val h = view.height
+                if (w <= 0 || h <= 0) return
+                val bitmap = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+                if (Build.VERSION.SDK_INT >= 26) {
+                    // copies what is really on screen (also hardware images / ads), off the main thread
+                    val thread = snapshotThread ?: android.os.HandlerThread("intro-snapshot").also {
+                        it.start()
+                        snapshotThread = it
+                    }
+                    val done = java.util.concurrent.CountDownLatch(1)
+                    var ok = false
+                    android.view.PixelCopy.request(activity.window, bitmap, { result ->
+                        ok = result == android.view.PixelCopy.SUCCESS
+                        done.countDown()
+                    }, android.os.Handler(thread.looper))
+                    done.await(SNAPSHOT_WAIT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
+                    if (!ok) return
+                } else {
+                    view.draw(android.graphics.Canvas(bitmap))
+                }
+                introSnapshot = bitmap
+                current?.get()?.refreshIntroCover()
+            } catch (e: Throwable) {
+                // no picture: the cover falls back to the intro background
+            }
+        }
+
+        private const val SNAPSHOT_WAIT_MS = 80L
+
+        /** First-run screens after "set as default" are up (language screen, the ad over it or before intro one). */
+        var introAdOnScreen = false
+            private set
+
+        @JvmStatic
+        fun onOtherScreenResumed() {
+            introAdOnScreen = false
+        }
     }
 }

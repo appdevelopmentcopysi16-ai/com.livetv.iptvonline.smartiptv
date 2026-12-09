@@ -50,14 +50,23 @@ class IntroOneScreen : BaseActivity() {
             LanguageModel(R.drawable.ic_lan_russian, "Russian", "ru", "(Русский)")
         )
 
-        adapter = LanguageAdapter(languageList)
+        adapter = LanguageAdapter(this, languageList)
 
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-
+                // Back stays on this screen but shows the Quiz ad (Back_Quiz_Show)
+                if (!AppControlPreference.getreso__Ads_Free() && AppControlPreference.getBack_Quiz_Show()) {
+                    com.livetv.iptvonline.smartiptv.Main.adsmanege.QuizAdManege.reso__Quiz_Interstitial_ADS(
+                        this@IntroOneScreen,
+                        object : OnCompeteAds {
+                            override fun onCompeteAds(b: Boolean) {}
+                        },
+                        true
+                    )
+                }
             }
         })
 
