@@ -91,7 +91,11 @@ class MainFragment : Fragment() {
 
         // Fit the rows to the real container height (it shrinks by the system bar insets), then re-place the items.
         widgetContainer.addOnLayoutChangeListener { v, _, top, _, bottom, _, oldTop, _, oldBottom ->
-            if (bottom - top != oldBottom - oldTop && gridHelper.setContainerHeight(bottom - top)) {
+            // With the ad card on top the last row ends 20dp below the padded (clipped) area of the container,
+            // so its icons were cut: fit the rows inside it while the card is shown.
+            val adCardShown = (view.findViewById<View>(R.id.home_native_ad_container)?.height ?: 0) > 0
+            val fitHeight = bottom - top - if (adCardShown) dpToPx(20) else 0
+            if (bottom - top != oldBottom - oldTop && gridHelper.setContainerHeight(fitHeight)) {
                 v.post { if (isAdded) loadHomeItems(force = true) }
             }
         }
@@ -532,6 +536,14 @@ class MainFragment : Fragment() {
             FrameLayout.LayoutParams.MATCH_PARENT
         )
         imageView.setPadding(45, 45, 45, 45)
+        // Native ad card shown on top of the page: the rows are shorter, so the fixed 45px top/bottom padding
+        // would shrink the icon a lot. Use less vertical padding then (icon about as big as the normal one).
+        val adCardShown = (view?.findViewById<View>(R.id.home_native_ad_container)?.height ?: 0) > 0
+        if (adCardShown) {
+            val iconSize = minOf(cellSize - 90, cellHeight * 85 / 100)
+            val vPad = maxOf(0, (cellHeight - iconSize) / 2)
+            imageView.setPadding(45, vPad, 45, vPad)
+        }
 
         try {
             val icon = mainActivity.packageManager.getApplicationIcon(shortcut.packageName)
