@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash loader track: 120 x 4px, radius 2px, #F2F3F6 (the sliding bar is the ProgressBar clipped to this outline) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/color_surface_raised" />
+    <corners android:radius="@dimen/_2sdp" />
+</shape>

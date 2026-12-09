@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "toys": FILL 0 (chips / placeholders) vs FILL 1 (tile badge).
+     Default (every enabled view: category chips, thumbnail placeholders) = FILL 0 outline glyph.
+     android:enabled="false" on the ImageView (playlist tile badges) = FILL 1 glyph, as the design draws those on the red tile. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_toys_filled" android:state_enabled="false" />
+    <item android:drawable="@drawable/ic_toys_outline" />
+</selector>

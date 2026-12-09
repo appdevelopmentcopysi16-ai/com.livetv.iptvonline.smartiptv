@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "history_toggle_off" (FILL 0): dotted ring + clock hands -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_18sdp"
+    android:height="@dimen/_18sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M19.693,14.329a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M17.364,18.364a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M13.329,20.693a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M8.671,20.693a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M4.636,18.364a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M2.307,14.329a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M2.307,9.671a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M4.636,5.636a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M8.671,3.307a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M13.329,3.307a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M17.364,5.636a1,1 0 1 0 2,0a1,1 0 1 0 -2,0M19.693,9.671a1,1 0 1 0 2,0a1,1 0 1 0 -2,0" />
+    <path
+        android:pathData="M12,8V12L14.8,14.8"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

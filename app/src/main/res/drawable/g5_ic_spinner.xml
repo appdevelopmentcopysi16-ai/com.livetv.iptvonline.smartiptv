@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- loading spinner: 44px, 3px ring rgba(120,126,140,.28) with the top quarter in #0174FC -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_33sdp"
+    android:height="@dimen/_33sdp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <path
+        android:pathData="M22,1.5a20.5,20.5 0 1,0 0,41a20.5,20.5 0 1,0 0,-41"
+        android:strokeColor="@color/color_spinner_track"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M7.504,7.504A20.5,20.5 0 0,1 36.496,7.504"
+        android:strokeColor="@color/color_spinner"
+        android:strokeWidth="3" />
+</vector>

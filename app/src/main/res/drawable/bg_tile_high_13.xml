@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- #E6F1FF icon tile, radius 13px (40px chevron box on the grid card) -->
+    <solid android:color="@color/color_accent_tint" />
+    <corners android:radius="@dimen/_10sdp" />
+</shape>

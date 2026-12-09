@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- prev / next buttons on the (dark) player error overlay: rgba(255,255,255,.14), 12px radius -->
+    <solid android:color="@color/color_player_button_soft" />
+    <corners android:radius="@dimen/_9sdp" />
+</shape>

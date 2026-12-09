@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- unselected language tile: #E6F1FF, 13px radius -->
+    <solid android:color="@color/color_accent_tint" />
+    <corners android:radius="@dimen/_10sdp" />
+</shape>

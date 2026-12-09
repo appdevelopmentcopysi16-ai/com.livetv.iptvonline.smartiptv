@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- radio, on: 24px ring 2px #0174FC + 12px #0174FC dot -->
+    <item>
+        <shape android:shape="oval"><solid android:color="@color/transparent" /><stroke android:width="@dimen/stroke_width_strong" android:color="@color/color_primary" /><size android:width="@dimen/_18sdp" android:height="@dimen/_18sdp" /></shape>
+    </item>
+    <item android:width="@dimen/_9sdp" android:height="@dimen/_9sdp" android:gravity="center">
+        <shape android:shape="oval"><solid android:color="@color/color_primary" /></shape>
+    </item>
+</layer-list>

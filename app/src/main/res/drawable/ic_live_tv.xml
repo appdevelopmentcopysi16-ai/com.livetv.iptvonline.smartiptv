@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "live_tv": FILL 0 (thumbnail placeholder / General category chip) vs FILL 1 (tile badge).
+     Default = FILL 0 outline (same glyph as ic_live_tv_off). android:enabled="false" = FILL 1 (ic_live_tv_filled). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_live_tv_filled" android:state_enabled="false" />
+    <item android:drawable="@drawable/ic_live_tv_off" />
+</selector>

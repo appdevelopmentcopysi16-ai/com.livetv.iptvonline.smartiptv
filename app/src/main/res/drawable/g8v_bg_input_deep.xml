@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- rate dialog feedback field (textarea on the white dialog): #F5F6F8 + 1px #E1E4EA, 16px radius; red #E5383B only in the error
+     state (activated). The design textarea has outline:none and never changes its border on focus, so the shared bg_input_deep
+     "focused" red ring is left out here (same convention as g5v_bg_input_deep). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:drawable="@drawable/bg_input_deep_error" />
+    <item android:drawable="@drawable/bg_input_deep_default" />
+</selector>

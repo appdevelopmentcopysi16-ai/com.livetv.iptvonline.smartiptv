@@ -1,0 +1,5 @@
+<!-- grid / list toggle glyph: #0174FC active, #8A90A0 inactive -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/color_accent_light" />
+    <item android:color="@color/color_text_tertiary" />
+</selector>

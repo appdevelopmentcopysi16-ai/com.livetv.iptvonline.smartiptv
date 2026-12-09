@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- heart on a light surface: #E5383B when saved, #8A90A0 when not -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/color_error" />
+    <item android:color="@color/color_text_tertiary" />
+</selector>

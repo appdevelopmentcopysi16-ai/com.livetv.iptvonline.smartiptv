@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recent / Favorites empty state (design 06 "noRecent" / 07 "noFav"). Same view ids as view_empty_state (CollectionFragment drives
+     ivEmptyIcon / tvEmptyTitle / tvEmptyDesc / btnEmptyPill), but sized for these two screens, which differ from the playlist empty state:
+     the description has NO max-width and NO 1.5 line-height (one line of 15px / natural height, up to the 353px column), so
+     "Save your favorite channels for quick access." (~315px) stays on one line.
+     Column (centred, 353px wide): 220x140 artwork (165 x 105sdp, the PNG is that exact box), 20px, title 22px / 600, 10px,
+     description 15px / #666C7A, 20px (10 margin + 10 gap), 52px "Explore / Browse channels" pill.
+     The 68px (51sdp) from the header (20 gap + 48 padding) is the include's layout_marginTop in fragment_collection. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingEnd="@dimen/screen_padding">
+
+    <ImageView
+        android:id="@+id/ivEmptyIcon"
+        android:layout_width="@dimen/_165sdp"
+        android:layout_height="@dimen/_105sdp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_favorite_no_data" />
+
+    <TextView
+        android:id="@+id/tvEmptyTitle"
+        style="@style/Text.Headline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:gravity="center"
+        android:textColor="@color/color_text_primary" />
+
+    <TextView
+        android:id="@+id/tvEmptyDesc"
+        style="@style/Text.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:gravity="center"
+        android:textColor="@color/color_text_secondary" />
+
+    <!-- 52px high, padding 0 24px, #F2F3F6 + 1px #E1E4EA, 18px radius, 15px / 600, 8px gap, 20px red arrow_forward -->
+    <TextView
+        android:id="@+id/btnEmptyPill"
+        style="@style/Button.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_39sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:drawableEnd="@drawable/g2_ic_arrow_forward_15"
+        android:drawablePadding="@dimen/_6sdp"
+        android:drawableTint="@color/black"
+        android:textSize="@dimen/text_body" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- thumbnail placeholder: linear-gradient(160deg,#E6F1FF,#F2F3F6), radius 12px (60px row thumb, 48px sheet thumb), no border -->
+    <gradient android:startColor="@color/color_thumb_start" android:endColor="@color/color_thumb_end" android:angle="270" />
+    <corners android:radius="@dimen/_9sdp" />
+</shape>

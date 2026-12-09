@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bottom CTA bar: page grey #F5F6F8 with a 1px #E7E9EE top border -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_divider" />
+        </shape>
+    </item>
+    <item android:top="@dimen/stroke_width">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_background" />
+        </shape>
+    </item>
+</layer-list>

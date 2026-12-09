@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_search sized to the design's 22px search glyph box (17sdp) for drawableStart of the language search field -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_17sdp"
+    android:height="@dimen/_17sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="3.2125" android:translateY="3.2125" android:scaleX="1.0909" android:scaleY="1.0909">
+        <path android:fillColor="@android:color/white" android:pathData="M5.96 11.92C4.29333 11.92 2.88333 11.3433 1.73 10.19C0.576667 9.03667 0 7.62667 0 5.96C0 4.29333 0.576667 2.88333 1.73 1.73C2.88333 0.576667 4.29333 0 5.96 0C7.62667 0 9.03667 0.576667 10.19 1.73C11.3433 2.88333 11.92 4.29333 11.92 5.96C11.92 6.63333 11.8133 7.26667 11.6 7.86C11.38 8.45333 11.09 8.98 10.73 9.44L15.86 14.58C16.0267 14.7467 16.11 14.96 16.11 15.22C16.11 15.48 16.0267 15.6933 15.86 15.86C15.6933 16.0267 15.48 16.11 15.22 16.11C14.96 16.11 14.7467 16.0267 14.58 15.86L9.44 10.73C8.98 11.0967 8.45333 11.3867 7.86 11.6C7.26667 11.8133 6.63333 11.92 5.96 11.92ZM5.96 10.08C7.10667 10.08 8.08 9.68 8.88 8.88C9.68 8.08 10.08 7.10667 10.08 5.96C10.08 4.81333 9.68 3.84 8.88 3.04C8.08 2.23333 7.10667 1.83 5.96 1.83C4.81333 1.83 3.84 2.23333 3.04 3.04C2.23333 3.84 1.83 4.81333 1.83 5.96C1.83 7.10667 2.23333 8.08 3.04 8.88C3.84 9.68 4.81333 10.08 5.96 10.08Z" />
+    </group>
+</vector>

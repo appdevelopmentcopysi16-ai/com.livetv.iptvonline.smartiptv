@@ -1,0 +1,1 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval"><!-- radio, off: 24px ring, 2px #C2C6D0 --><solid android:color="@color/transparent" /><stroke android:width="@dimen/stroke_width_strong" android:color="@color/color_star_off" /><size android:width="@dimen/_18sdp" android:height="@dimen/_18sdp" /></shape>

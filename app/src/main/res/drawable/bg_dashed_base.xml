@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- M3U drop zone: #EEF0F3 well, 1.5px dashed #D3D7DF (error: color_error), 20px radius (the live drop zone uses g5_bg_dropzone, same spec) -->
+    <solid android:color="@color/color_surface_high" />
+    <corners android:radius="@dimen/radius_card_small" />
+    <stroke
+        android:width="1.5dp"
+        android:color="@color/color_dashed"
+        android:dashWidth="4.5dp"
+        android:dashGap="3dp" />
+</shape>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recent Channels / Favorite Channels (design 06 / 07).
+     Column: padding 8px 20px 0, header row (title 28px/600 + 52px search circle, gap 12px), sub row
+     (13.5px count + grid/list toggle, 14px below the header), then the 2-col grid / row list (20px below). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- header: title + search circle -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingEnd="@dimen/screen_padding">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/Text.Display"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/color_text_primary" />
+
+        <!-- 52px white circle + 1px #E1E4EA, 24px glyph (center = glyph drawn at its exact 18sdp, not rescaled) -->
+        <ImageView
+            android:id="@+id/btnSearch"
+            style="@style/IconButton.Large"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:contentDescription="@string/cd_search"
+            android:padding="@dimen/_10sdp"
+            android:scaleType="center"
+            android:src="@drawable/ic_search" />
+    </LinearLayout>
+
+    <!-- sub row: 13.5px #666C7A count + view toggle. 14px below the header, 20px above the list
+         (the first card / row adds its own 5sdp top margin). -->
+    <LinearLayout
+        android:id="@+id/subRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/spacing_card"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tvSub"
+            style="@style/Text.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/spacing_md"
+            android:layout_weight="1"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_label" />
+
+        <include
+            android:id="@+id/viewToggle"
+            layout="@layout/view_view_toggle" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 20px page gutter (15sdp) = 11 / 10sdp list padding + 4 / 5sdp card / row margin (the 4/5 split gives grid cells an exact 12px gap;
+             same split as fragment_channels) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvChannels"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/_11sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:paddingBottom="@dimen/list_bottom_padding" />
+
+        <!-- empty state: 20px below the header + 48px of top padding = 68px (51sdp) to the 220x140 artwork.
+             g4v_view_empty_state is a Recent/Favorites-specific copy of view_empty_state (same ids; one-line description, no
+             extra top padding), so the whole 51sdp is this margin. -->
+        <include
+            android:id="@+id/emptyState"
+            layout="@layout/g4v_view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:layout_marginTop="@dimen/_51sdp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

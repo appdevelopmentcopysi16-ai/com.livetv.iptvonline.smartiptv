@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_upload_file (FILL 0 outline) boxed to the design's 20px glyph (15sdp): "Upload M3U" shortcut in the empty state -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/_15sdp"
+        android:height="@dimen/_15sdp"
+        android:drawable="@drawable/ic_upload_file"
+        android:gravity="center" />
+</layer-list>

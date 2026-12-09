@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large channel card (design 05): white card, 1px #E7E9EE, 22px radius; 16:9 media inset 8px + the 1px border (CSS border-box) = 9px (7sdp);
+     info row 44px high, padding 14px, 12px(+1) right, 16px(+1) left.
+     Vertical rhythm: 14px (11sdp) between cards = 5 top + 6 bottom; gutter 20px = 4 + 5 here + 11/10 on the list. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_4sdp"
+    android:layout_marginTop="@dimen/_5sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginBottom="@dimen/_6sdp"
+    android:background="@drawable/bg_card"
+    android:clickable="true"
+    android:focusable="true">
+
+    <com.livetv.iptvonline.smartiptv.IPTV.ui.common.ChannelThumbView
+        android:id="@+id/thumb"
+        android:theme="@style/ThemeOverlay.IPTV.Thumb.Card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_7sdp"
+        android:layout_marginEnd="@dimen/_7sdp"
+        android:background="@drawable/bg_thumb_16"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:logoPadding="@dimen/_18sdp"
+        app:showCaption="true"
+        app:tileIconSize="@dimen/_26sdp"
+        app:tileSize="@dimen/_48sdp" />
+
+    <LinearLayout
+        android:id="@+id/badges"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="@id/thumb"
+        app:layout_constraintTop_toTopOf="@id/thumb">
+
+        <TextView
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_20sdp"
+            android:background="@drawable/bg_badge"
+            android:drawableStart="@drawable/bg_dot_live"
+            android:drawablePadding="@dimen/_5sdp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/_7sdp"
+            android:paddingEnd="@dimen/_7sdp"
+            android:text="@string/label_live"
+            android:textSize="@dimen/text_caption" />
+
+        <TextView
+            android:id="@+id/tvQuality"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:background="@drawable/bg_badge"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/_6sdp"
+            android:paddingEnd="@dimen/_6sdp"
+            android:textSize="@dimen/text_caption" />
+    </LinearLayout>
+
+    <!-- 42px dim disc, 22px heart; on the card the heart uses the light-surface colours (#0174FC saved / #8A90A0 not) -->
+    <ImageView
+        android:id="@+id/btnFavorite"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:background="@drawable/bg_circle_dim"
+        android:contentDescription="@string/cd_favorite"
+        android:padding="@dimen/_8sdp"
+        android:src="@drawable/sel_favorite"
+        app:layout_constraintEnd_toEndOf="@id/thumb"
+        app:layout_constraintTop_toTopOf="@id/thumb"
+        app:tint="@color/selector_fav_tint" />
+
+    <!-- category line (12.5px accent) over name (18px) - centred against the 44px buttons; 16px padding + 1px border = 17px (13sdp) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_13sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/btnMore"
+        app:layout_constraintEnd_toStartOf="@id/btnMore"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnMore">
+
+        <TextView
+            android:id="@+id/tvCategories"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:maxLines="1"
+            android:textColor="@color/color_accent_light"
+            android:textSize="@dimen/text_caption" />
+
+        <TextView
+            android:id="@+id/tvName"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:maxLines="1"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_title_sm" />
+    </LinearLayout>
+
+    <!-- 44px "more" square (#F2F3F6 + #E3E5EB, 14px radius), 22px glyph -->
+    <ImageView
+        android:id="@+id/btnMore"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginTop="@dimen/_11sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_11sdp"
+        android:background="@drawable/bg_more_button"
+        android:contentDescription="@string/cd_more_actions"
+        android:padding="@dimen/_8sdp"
+        android:src="@drawable/ic_more_horiz"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnExplore"
+        app:layout_constraintTop_toBottomOf="@id/thumb"
+        app:tint="@color/black" />
+
+    <!-- "Explore >" pill: 44px high, padding 16/12, 14px/600 label, 2px gap, 20px red chevron, #E6F1FF; 12px + 1px border = 13px (10sdp) from the card edge -->
+    <TextView
+        android:id="@+id/btnExplore"
+        style="@style/Text"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/bg_more_button"
+        android:clickable="true"
+        android:drawableEnd="@drawable/g3_ic_chevron_right_15"
+        android:drawablePadding="@dimen/_2sdp"
+        android:drawableTint="@color/black"
+        android:focusable="true"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_9sdp"
+        android:text="@string/action_explore"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body_small"
+        app:layout_constraintBottom_toBottomOf="@id/btnMore"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnMore" />
+</androidx.constraintlayout.widget.ConstraintLayout>

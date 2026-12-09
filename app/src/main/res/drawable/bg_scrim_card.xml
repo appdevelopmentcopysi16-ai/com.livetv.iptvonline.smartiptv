@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- playlist card collage overlay: linear-gradient(180deg, rgba(11,13,22,.35) 0%, rgba(11,13,22,0) 40%, rgba(11,13,22,.55) 100%) -->
+    <gradient android:startColor="@color/color_scrim_35" android:centerColor="@color/color_scrim_clear" android:endColor="@color/color_scrim_55" android:centerY="0.4" android:angle="270" />
+</shape>

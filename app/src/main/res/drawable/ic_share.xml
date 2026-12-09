@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "share" (FILL 0): three ring nodes joined by two links -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_18sdp"
+    android:height="@dimen/_18sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3,12a2,2 0 1 0 4,0a2,2 0 1 0 -4,0M15,5a2,2 0 1 0 4,0a2,2 0 1 0 -4,0M15,19a2,2 0 1 0 4,0a2,2 0 1 0 -4,0"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M6.73,10.99L15.27,6.01M6.73,13.01L15.27,17.99"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2" />
+</vector>

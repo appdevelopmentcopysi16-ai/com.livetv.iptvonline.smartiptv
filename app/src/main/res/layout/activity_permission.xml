@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Set as default home" step. No dedicated design screen: built from the design tokens (plain #F5F6F8 page, 20px gutter,
+     22px / 600 title, 15px #666C7A copy, 56px gradient CTA, accent-tint chip #E6F1FF + #0174FC). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app_screen"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_300sdp"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginEnd="@dimen/_30sdp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/ic_permission" />
+
+        </LinearLayout>
+
+        <!-- accent chip: #E6F1FF fill, #0174FC 14px / 600 label, radius 14 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/screen_padding"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:background="@drawable/bg_tile_high_14"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center_horizontal"
+            android:includeFontPadding="false"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingTop="@dimen/_9sdp"
+            android:paddingEnd="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_9sdp"
+            android:text="Set as default"
+            android:textColor="@color/color_accent_light"
+            android:textSize="@dimen/text_body_small" />
+
+        <!-- 22px / 600 title -->
+        <TextView
+            style="@style/Text.Headline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_padding"
+            android:layout_marginEnd="@dimen/screen_padding"
+            android:gravity="center"
+            android:text="@string/app_name" />
+
+        <!-- 15px #666C7A copy, 8px under the title -->
+        <TextView
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/screen_padding"
+            android:gravity="bottom|center_horizontal"
+            android:text="Set IPTV Vision Player - Live TV as your Home app to activate launcher features."
+            android:textColor="@color/color_text_secondary" />
+
+    </LinearLayout>
+
+    <!-- 56px CTA, radius 18, gradient, 16px / 600 -->
+    <TextView
+        android:id="@+id/btnPermission"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/spacing_xl"
+        android:background="@drawable/bg_button_primary"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Continue"
+        android:textColor="@color/color_on_primary"
+        android:textSize="@dimen/text_button"
+        android:visibility="visible" />
+
+</LinearLayout>

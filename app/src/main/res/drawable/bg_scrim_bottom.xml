@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- hero overlay (white text on top): linear-gradient(180deg, rgba(11,13,22,.25) 0%, rgba(11,13,22,0) 35%, rgba(11,13,22,.92) 100%) -->
+    <gradient android:startColor="@color/color_scrim_25" android:centerColor="@color/color_scrim_clear" android:endColor="@color/color_scrim_92" android:centerY="0.35" android:angle="270" />
+</shape>

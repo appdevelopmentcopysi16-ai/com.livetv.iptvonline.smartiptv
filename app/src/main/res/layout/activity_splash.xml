@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash (design 01): plain #F5F6F8 page + radial red glow (70% / 45% at 50% 40% of the area below the status bar),
+     92px gradient logo tile (r30, 48px live_tv FILL 1), "IPTV Player" 28/600/-0.02em, 15px tagline #666C7A,
+     loader 120x4px (track #F2F3F6, r2) + 13px "#8A90A0" caption 56px above the bottom. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splashRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background">
+
+    <!-- the design draws the glow in the content area below its 34px status bar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/_26sdp"
+        android:background="@drawable/bg_splash_glow" />
+
+    <!-- centred in the same content area: layout_marginTop (34px) moves the centre down by half of it -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="@dimen/_26sdp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- IPTV broadcast animation: signal rings pulse out of a TV tile with a wiggling antenna and a pulsing play button -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_150sdp"
+            android:importantForAccessibility="no"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/lt_splash_iptv" />
+
+        <TextView
+            style="@style/Text.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text="@string/brand_name" />
+
+        <!-- gap 6px -->
+        <TextView
+            style="@style/Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:text="@string/brand_tagline"
+            android:textColor="@color/color_text_secondary" />
+    </LinearLayout>
+
+    <!-- bottom: 56px -->
+    <LinearLayout
+        android:id="@+id/loaderGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/_42sdp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- bottom progress: capsule fills with a red bar, then fades and restarts -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:importantForAccessibility="no"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/lt_splash_progress" />
+
+        <!-- gap 12px, 13px #8A90A0 -->
+        <TextView
+            style="@style/Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:text="This Action Can Contain ADS"
+            android:textColor="@color/color_text_tertiary"
+            android:textSize="@dimen/text_label" />
+    </LinearLayout>
+</FrameLayout>

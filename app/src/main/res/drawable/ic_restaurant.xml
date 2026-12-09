@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "restaurant" (FILL 0 and FILL 1 are the same glyph): fork and knife -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_18sdp"
+    android:height="@dimen/_18sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M4,3A1,1 0 0 1 6,3V9H7V3A1,1 0 0 1 9,3V9H10V3A1,1 0 0 1 12,3V9A4,4 0 0 1 9,12.87V21A1,1 0 0 1 7,21V12.87A4,4 0 0 1 4,9Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M14,6.8C14,4.6 15.4,2.7 17.5,2A1.5,1.5 0 0 1 19,3.5V21A1,1 0 0 1 17,21V14H15A1,1 0 0 1 14,13Z" />
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- page input (56px): white + 1px #E1E4EA, red #E5383B only in the error state (activated).
+     The design never changes the border on focus (outline:none), so the shared bg_input "focused" red ring is left out here. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:drawable="@drawable/bg_input_error" />
+    <item android:drawable="@drawable/bg_input_default" />
+</selector>

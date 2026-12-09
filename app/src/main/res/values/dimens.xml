@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1 design px (393-wide canvas) = 0.75 sdp, rounded half-up. The name suffix of drawables (bg_gradient_16, bg_tile_high_14 ...) is the DESIGN px radius. -->
+
+    <!-- Spacing: 4 / 8 / 12 / 16 / 20 / 24 design px -->
+    <dimen name="screen_padding">@dimen/_15sdp</dimen>
+    <dimen name="spacing_xs">@dimen/_3sdp</dimen>
+    <dimen name="spacing_sm">@dimen/_6sdp</dimen>
+    <dimen name="spacing_md">@dimen/_9sdp</dimen>
+    <dimen name="spacing_lg">@dimen/_12sdp</dimen>
+    <dimen name="spacing_xl">@dimen/_18sdp</dimen>
+    <!-- gap between list rows (10px) / grid cells (12px) / card stacks (14px) / page sections (20-22px) -->
+    <dimen name="spacing_item">@dimen/_8sdp</dimen>
+    <dimen name="spacing_grid">@dimen/_9sdp</dimen>
+    <dimen name="spacing_card">@dimen/_11sdp</dimen>
+    <dimen name="spacing_section">@dimen/_17sdp</dimen>
+
+    <!-- Radii -->
+    <dimen name="radius_card">@dimen/_17sdp</dimen>           <!-- 22: playlist grid card, channel card -->
+    <dimen name="radius_card_small">@dimen/_15sdp</dimen>     <!-- 20: channel grid card, settings group, privacy card, native ad -->
+    <dimen name="radius_row">@dimen/_14sdp</dimen>            <!-- 18: channel / search / player / language rows -->
+    <dimen name="radius_button">@dimen/_14sdp</dimen>         <!-- 18: primary / secondary / danger buttons -->
+    <dimen name="radius_input">@dimen/_12sdp</dimen>          <!-- 16: text inputs -->
+    <dimen name="radius_chip">@dimen/_11sdp</dimen>           <!-- 14: filter chips, toggle container items -->
+    <dimen name="radius_thumb">@dimen/_12sdp</dimen>          <!-- 16: card media -->
+    <dimen name="radius_sheet">@dimen/_21sdp</dimen>          <!-- 28: bottom sheets (top corners) -->
+    <dimen name="radius_dialog">@dimen/_18sdp</dimen>         <!-- 24: dialogs -->
+    <dimen name="radius_banner">@dimen/_18sdp</dimen>         <!-- 24: playlist banner, hero card -->
+    <dimen name="radius_nav">@dimen/_20sdp</dimen>            <!-- 26: floating bottom nav -->
+    <dimen name="radius_tile">@dimen/_9sdp</dimen>            <!-- 12: small icon tile (38px settings tile, 36px chevron box) -->
+    <dimen name="radius_badge">@dimen/_7sdp</dimen>           <!-- 9: LIVE / quality chip on artwork -->
+    <dimen name="radius_pill">@dimen/_20sdp</dimen>           <!-- 26: search pill, any fully rounded control -->
+
+    <!-- Icons: 18-19 / 22 / 24 / 26 design px -->
+    <dimen name="icon_sm">@dimen/_14sdp</dimen>
+    <dimen name="icon_md">@dimen/_17sdp</dimen>
+    <dimen name="icon_lg">@dimen/_18sdp</dimen>
+    <dimen name="icon_xl">@dimen/_20sdp</dimen>
+
+    <!-- Controls -->
+    <dimen name="touch_target">@dimen/_33sdp</dimen>          <!-- 44 -->
+    <dimen name="circle_button">@dimen/_39sdp</dimen>         <!-- 52: round search / settings button -->
+    <dimen name="back_button">@dimen/_33sdp</dimen>           <!-- 44 -->
+    <dimen name="chip_height">@dimen/_32sdp</dimen>           <!-- 42 -->
+    <dimen name="button_height">@dimen/_42sdp</dimen>         <!-- 56: primary CTA (dialog buttons 52 = _39sdp, sheet buttons 54 = _41sdp) -->
+    <dimen name="input_height">@dimen/_42sdp</dimen>          <!-- 56 (sheet inputs 54 = _41sdp) -->
+    <dimen name="search_height">@dimen/_39sdp</dimen>         <!-- 52 -->
+    <dimen name="stroke_width">1dp</dimen>             <!-- 1px hairline borders (drawn in dp so they stay 1px-thin like the design) -->
+    <dimen name="stroke_width_strong">2dp</dimen>      <!-- 2px ring (radio) -->
+
+    <dimen name="bottom_nav_height">@dimen/_51sdp</dimen>     <!-- 68 -->
+    <dimen name="bottom_nav_margin">@dimen/_12sdp</dimen>     <!-- 16 left / right -->
+    <dimen name="bottom_nav_margin_bottom">@dimen/_9sdp</dimen> <!-- 12 -->
+    <dimen name="bottom_nav_fab">@dimen/_50sdp</dimen>        <!-- 66 -->
+    <dimen name="list_bottom_padding">@dimen/_18sdp</dimen>
+    <dimen name="banner_height">@dimen/_134sdp</dimen>        <!-- 178 -->
+    <dimen name="row_thumb_width">@dimen/_78sdp</dimen>       <!-- 104 -->
+    <dimen name="row_thumb_height">@dimen/_45sdp</dimen>      <!-- 60 -->
+    <dimen name="player_row_thumb_width">@dimen/_57sdp</dimen>  <!-- 76 -->
+    <dimen name="player_row_thumb_height">@dimen/_33sdp</dimen> <!-- 44 -->
+
+    <!-- Type scale (design px -> sdp): 28 / 26 / 22 / 20 / 18 / 17 / 16 / 15 / 14 / 13 / 12 / 11 -->
+    <dimen name="text_display">@dimen/_21sdp</dimen>          <!-- 28: screen titles, onboarding title, splash name -->
+    <dimen name="text_hero">@dimen/_20sdp</dimen>             <!-- 26: playlist banner title -->
+    <dimen name="text_headline">@dimen/_17sdp</dimen>         <!-- 22: empty-state title, player channel name -->
+    <dimen name="text_title">@dimen/_15sdp</dimen>            <!-- 20: header title, sheet / dialog title, "Your playlists" -->
+    <dimen name="text_title_sm">@dimen/_14sdp</dimen>         <!-- 18-19: card channel name, player top bar, dialog headline -->
+    <dimen name="text_subtitle">@dimen/_13sdp</dimen>         <!-- 17: section titles ("Channels", "Suggested playlists") -->
+    <dimen name="text_button">@dimen/_12sdp</dimen>           <!-- 16: CTA / list names -->
+    <dimen name="text_body">@dimen/_11sdp</dimen>             <!-- 15: body, row titles, inputs -->
+    <dimen name="text_body_small">@dimen/_11sdp</dimen>       <!-- 14: chips, small buttons, values -->
+    <dimen name="text_label">@dimen/_10sdp</dimen>            <!-- 13 / 13.5: secondary lines -->
+    <dimen name="text_caption">@dimen/_9sdp</dimen>           <!-- 12 / 12.5 / 11.5: captions, counts, section labels, nav labels, status chips -->
+    <dimen name="text_micro">@dimen/_8sdp</dimen>             <!-- 11 / 10 / 10.5: quality chips, tiny badges -->
+
+    <!-- Onboarding pager dots: 8px high, 8px / 24px wide, 6px gap -->
+    <dimen name="onboarding_dot_size">@dimen/_6sdp</dimen>
+    <dimen name="onboarding_dot_active_width">@dimen/_18sdp</dimen>
+    <dimen name="onboarding_dot_spacing">@dimen/_5sdp</dimen>
+</resources>

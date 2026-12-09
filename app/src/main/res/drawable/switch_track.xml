@@ -1,0 +1,19 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="@android:integer/config_shortAnimTime"
+    android:exitFadeDuration="@android:integer/config_shortAnimTime">
+    <!-- Design toggle: 48 x 28 pill (3px knob margin), #0174FC on / #C9CDD6 off -->
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_primary" />
+            <corners android:radius="@dimen/_11sdp" />
+            <size android:width="@dimen/_36sdp" android:height="@dimen/_21sdp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_switch_off" />
+            <corners android:radius="@dimen/_11sdp" />
+            <size android:width="@dimen/_36sdp" android:height="@dimen/_21sdp" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- square thumbnail base: linear-gradient(160deg,#E6F1FF,#F2F3F6), no corners (the media container clips the rounding) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:startColor="@color/color_thumb_start" android:endColor="@color/color_thumb_end" android:angle="270" />
+</shape>

@@ -1,0 +1,158 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light theme (white surfaces, red accent). The status bar area is transparent (the page shows through; the player screen
+         paints it white itself) with dark icons; the gesture-bar area is the page grey. -->
+    <style name="Base.Theme.IPTVSmartPlayerLiveTV" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryVariant">@color/color_primary</item>
+        <item name="colorSecondary">@color/color_primary</item>
+        <item name="colorOnPrimary">@color/color_on_primary</item>
+        <item name="colorOnSecondary">@color/color_on_primary</item>
+        <item name="colorPrimaryContainer">@color/color_accent_tint</item>
+        <item name="colorOnPrimaryContainer">@color/color_accent_light</item>
+        <item name="colorSecondaryContainer">@color/color_accent_tint</item>
+        <item name="colorOnSecondaryContainer">@color/color_accent_light</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_text_primary</item>
+        <item name="colorSurfaceVariant">@color/color_surface_raised</item>
+        <item name="colorOnSurfaceVariant">@color/color_text_secondary</item>
+        <item name="colorOutline">@color/color_stroke</item>
+        <item name="colorError">@color/color_error</item>
+        <item name="colorOnError">@color/color_on_primary</item>
+        <item name="android:colorBackground">@color/color_background</item>
+        <item name="colorOnBackground">@color/color_text_primary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.IPTV.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.IPTV.BottomSheetDialog</item>
+        <item name="android:fitsSystemWindows">false</item>
+        <item name="android:windowBackground">@drawable/bg_app_screen</item>
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_tile</item>
+        <item name="iptvThumbGlyph">@color/color_thumb_icon</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_top</item>
+    </style>
+
+    <style name="Theme.IPTVSmartPlayerLiveTV" parent="Base.Theme.IPTVSmartPlayerLiveTV" />
+
+    <!-- Centred dialogs (delete / clear / rate / about / refresh): scrim rgba(16,18,26,.48); the card draws its own white bg_dialog,
+         so the Material window surface is forced to the same white (nothing grey peeks out of the rounded corners). -->
+    <style name="ThemeOverlay.IPTV.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:backgroundDimAmount">0.48</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorSurfaceContainer">@color/color_surface</item>
+        <item name="colorSurfaceContainerLow">@color/color_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/color_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/color_surface</item>
+    </style>
+
+    <!-- Bottom sheets (add menu / channel actions / channel form / edit playlist / share): scrim rgba(16,18,26,.42) -->
+    <style name="ThemeOverlay.IPTV.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.42</item>
+    </style>
+
+    <!-- ChannelThumbView "no preview" looks (read by layout/view_thumb.xml). The app themes define the default = grid card:
+         46px glyph tile (r15) + top scrim rgba(11,13,22,.45) -> 0 at 45%. A host switches look with android:theme on the view. -->
+    <!-- big channel card (05): 64px tile r20 + caption, top scrim to 40% -->
+    <style name="ThemeOverlay.IPTV.Thumb.Card" parent="">
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_tile_20</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_top_40</item>
+    </style>
+    <!-- list rows, player / search rows, sheet thumb, channel-form logo: bare #D7282E glyph, no scrim -->
+    <style name="ThemeOverlay.IPTV.Thumb.Bare" parent="">
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_none</item>
+        <item name="iptvThumbGlyph">@color/color_thumb_icon</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_none</item>
+    </style>
+    <!-- "Continue watching" hero: bare glyph rgba(215,40,46,.6); the hero draws its own overlay -->
+    <style name="ThemeOverlay.IPTV.Thumb.Hero" parent="">
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_none</item>
+        <item name="iptvThumbGlyph">@color/color_thumb_icon_60</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_none</item>
+    </style>
+    <!-- playlist card collage: bare glyph rgba(215,40,46,.5); the card draws its own overlay -->
+    <style name="ThemeOverlay.IPTV.Thumb.Collage" parent="">
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_none</item>
+        <item name="iptvThumbGlyph">@color/color_thumb_icon_50</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_none</item>
+    </style>
+    <!-- playlist list row: the design shows no glyph at all behind the playlist icon tile -->
+    <style name="ThemeOverlay.IPTV.Thumb.Hidden" parent="">
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_none</item>
+        <item name="iptvThumbGlyph">@color/transparent</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_none</item>
+    </style>
+
+    <style name="Theme.MyApp.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/bg_color</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fitsSystemWindows">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_tile</item>
+        <item name="iptvThumbGlyph">@color/color_thumb_icon</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_top</item>
+    </style>
+
+    <style name="Theme.Launcher" parent="Base.Theme.IPTVSmartPlayerLiveTV">
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Base.Theme.MainActivityTheme" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryVariant">@color/color_primary</item>
+        <item name="colorSecondary">@color/color_primary</item>
+        <item name="colorOnPrimary">@color/color_on_primary</item>
+        <item name="colorOnSecondary">@color/color_on_primary</item>
+        <item name="colorPrimaryContainer">@color/color_accent_tint</item>
+        <item name="colorOnPrimaryContainer">@color/color_accent_light</item>
+        <item name="colorSecondaryContainer">@color/color_accent_tint</item>
+        <item name="colorOnSecondaryContainer">@color/color_accent_light</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_text_primary</item>
+        <item name="colorSurfaceVariant">@color/color_surface_raised</item>
+        <item name="colorOnSurfaceVariant">@color/color_text_secondary</item>
+        <item name="colorOutline">@color/color_stroke</item>
+        <item name="colorError">@color/color_error</item>
+        <item name="colorOnError">@color/color_on_primary</item>
+        <item name="android:colorBackground">@color/color_background</item>
+        <item name="colorOnBackground">@color/color_text_primary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.IPTV.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.IPTV.BottomSheetDialog</item>
+        <item name="iptvThumbTile">@drawable/bg_thumb_icon_tile</item>
+        <item name="iptvThumbGlyph">@color/color_thumb_icon</item>
+        <item name="iptvThumbScrim">@drawable/bg_scrim_top</item>
+    </style>
+
+    <style name="Theme.MainActivityTheme" parent="Base.Theme.MainActivityTheme">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="vardo_RatingBar" parent="Theme.AppCompat">
+        <item name="colorControlNormal">#ADA1A1A1</item>
+        <item name="colorControlActivated">#AD707070</item>
+    </style>
+
+    <style name="vardo_DialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/reso_anim_slide_in_right_view</item>
+        <item name="android:windowExitAnimation">@anim/reso_anim_slide_out_right_view</item>
+    </style>
+
+</resources>

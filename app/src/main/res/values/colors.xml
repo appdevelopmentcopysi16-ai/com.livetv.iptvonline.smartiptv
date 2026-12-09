@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#14161C</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="bg_color">#FFF5F6F8</color>
+    <color name="gray_color">#666C7A</color>
+    <color name="ads_text_color">#14161C</color>
+
+    <!-- ===== LIGHT design palette (HTML design "IPTV Player - All Screens Light") =====
+         page #F5F6F8 (+ blue glow in bg_app_screen on the main tabs only) / WHITE cards, rows, sheets, dialogs, nav,
+         search + list inputs / #F2F3F6 raised = secondary buttons, "more" buttons, selected rows, neutral tiles /
+         #EEF0F3 high = sunken wells (drop zone, ad strip, progress tracks) / #EAF3FF accent tint = icon tiles,
+         selected segment, count chips. Two reds: #E5383B fills/borders/selected, #D7282E text + glyphs on light. -->
+
+    <!-- Surfaces -->
+    <color name="color_background">#FFF5F6F8</color>
+    <color name="color_background_deep">#FFEEF0F3</color>
+    <color name="color_surface">#FFFFFFFF</color>
+    <color name="color_surface_raised">#FFF2F3F6</color>
+    <color name="color_surface_high">#FFEEF0F3</color>
+    <color name="color_surface_input">#FFFFFFFF</color>
+    <!-- input that sits ON a white sheet / dialog: filled with the page grey -->
+    <color name="color_surface_input_deep">#FFF5F6F8</color>
+    <color name="color_nav">#FFFFFFFF</color>
+    <color name="color_nav_stroke">#FFE3E5EB</color>
+    <color name="color_nav_item">#FF8A90A0</color>
+    <color name="color_player_bg">#FF000000</color>
+
+    <!-- Strokes -->
+    <color name="color_stroke">#FFE1E4EA</color>
+    <color name="color_stroke_card">#FFE7E9EE</color>
+    <color name="color_stroke_row">#FFE7E9EE</color>
+    <!-- "more" button / nav bar hairline -->
+    <color name="color_stroke_control">#FFE3E5EB</color>
+    <color name="color_divider">#FFE7E9EE</color>
+    <color name="color_divider_card">#FFE7E9EE</color>
+    <color name="color_handle">#FFD3D7DF</color>
+    <color name="color_dashed">#FFD3D7DF</color>
+
+    <!-- Brand (blue #0174FC) -->
+    <color name="color_primary">#FF0174FC</color>
+    <color name="color_primary_dark">#FF0174FC</color>
+    <color name="color_gradient_start">#FF0174FC</color>
+    <color name="color_gradient_end">#FF0174FC</color>
+    <color name="color_on_primary">#FFFFFFFF</color>
+    <!-- accent TEXT / glyph purple on light surfaces (links, category line, "5m ago", icon tiles, active toggle) -->
+    <color name="color_accent_light">#FF0174FC</color>
+    <color name="color_accent_soft">#FF0174FC</color>
+    <color name="color_accent_tint">#FFE6F1FF</color>
+    <!-- translucent purple fill of the LIVE TV badge: rgba(1, 116, 252,.16) -->
+    <color name="color_live_tint">#290174FC</color>
+    <color name="color_ripple">#1F14161C</color>
+    <color name="color_ripple_on_primary">#33FFFFFF</color>
+
+    <!-- Text -->
+    <color name="color_text_primary">#FF14161C</color>
+    <color name="color_text_soft">#FF3F4552</color>
+    <color name="color_text_secondary">#FF666C7A</color>
+    <color name="color_text_tertiary">#FF8A90A0</color>
+    <color name="color_text_hint">#FF9AA0AD</color>
+
+    <!-- State -->
+    <color name="color_error">#FFE5383B</color>
+    <!-- destructive label / delete glyph on light: #D7282E -->
+    <color name="color_error_soft">#FFD7282E</color>
+    <color name="color_error_tint">#1FE5383B</color>
+    <color name="color_error_banner">#14E5383B</color>
+    <color name="color_error_border">#66E5383B</color>
+    <color name="color_success">#FF16A34A</color>
+    <color name="color_success_tint">#2416A34A</color>
+    <color name="color_warning">#FFF5B83D</color>
+    <color name="color_live">#FF0174FC</color>
+    <!-- favourited heart drawn on top of a thumbnail / video -->
+    <color name="color_fav_media">#FFFF4D52</color>
+
+    <!-- Overlays / thumbnails (stay dark: they sit on top of artwork / video) -->
+    <color name="color_scrim_dialog">#7A10121A</color>
+    <color name="color_scrim_sheet">#6B10121A</color>
+    <!-- light veil over the page (add-playlist "loading" overlay): rgba(245,246,248,.86) -->
+    <color name="color_scrim_light">#DBF5F6F8</color>
+    <color name="color_on_media">#FFFFFFFF</color>
+    <color name="color_on_media_soft">#D1FFFFFF</color>
+    <!-- rgba(255,255,255,.88): hero "Watched 5m ago" line -->
+    <color name="color_on_media_88">#E0FFFFFF</color>
+    <!-- rgba(255,255,255,.72): body text of the portrait player error overlay -->
+    <color name="color_on_media_dim">#B8FFFFFF</color>
+    <color name="color_chip_dim">#BF0B0D16</color>
+    <!-- playlist-card edit / delete pill over the collage: rgba(11,13,22,.72) -->
+    <color name="color_edit_badge">#B80B0D16</color>
+    <!-- count badge inside an ACTIVE filter chip: rgba(255,255,255,.22) -->
+    <color name="color_chip_count_on">#38FFFFFF</color>
+    <color name="color_fav_circle">#9E0B0D16</color>
+    <color name="color_player_control">#730B0D16</color>
+    <color name="color_player_play">#2EFFFFFF</color>
+    <color name="color_player_play_stroke">#40FFFFFF</color>
+    <color name="color_player_button_soft">#24FFFFFF</color>
+    <color name="color_player_dim">#6105060C</color>
+    <color name="color_player_loading">#8C05060C</color>
+    <color name="color_player_error">#E005060C</color>
+    <color name="color_glass_pill">#B30B0D16</color>
+    <color name="color_glass_pill_stroke">#33FFFFFF</color>
+    <!-- stops of the dark artwork scrims (rgba(11,13,22,x)) -->
+    <color name="color_scrim_clear">#000B0D16</color>
+    <color name="color_scrim_25">#400B0D16</color>
+    <color name="color_scrim_35">#590B0D16</color>
+    <color name="color_scrim_45">#730B0D16</color>
+    <color name="color_scrim_55">#8C0B0D16</color>
+    <color name="color_scrim_92">#EB0B0D16</color>
+
+    <!-- Thumbnail placeholder: linear-gradient(160deg,#E6F1FF,#F2F3F6) + purple glyph tile -->
+    <color name="color_thumb_stroke">#FFE7E9EE</color>
+    <color name="color_thumb_start">#FFE6F1FF</color>
+    <color name="color_thumb_end">#FFF2F3F6</color>
+    <color name="color_thumb_media_bg">#FFEEF0F4</color>
+    <color name="color_thumb_icon">#FF0174FC</color>
+    <color name="color_thumb_icon_bg">#380174FC</color>
+    <color name="color_thumb_icon_stroke">#590174FC</color>
+    <!-- bare "no preview" glyph (no tile): hero 60% purple; playlist collage / player 50% purple -->
+    <color name="color_thumb_icon_60">#990174FC</color>
+    <color name="color_thumb_icon_50">#800174FC</color>
+
+    <!-- Shadows: rgba(20,24,40,.10) stacked layers (see shadow_tile / shadow_nav) -->
+    <color name="color_shadow_nav">#04141828</color>
+    <color name="color_shadow_tile">#07141828</color>
+
+    <!-- Controls -->
+    <color name="color_star_off">#FFC2C6D0</color>
+    <color name="color_switch_off">#FFC9CDD6</color>
+    <color name="color_spinner">#FF0174FC</color>
+    <color name="color_spinner_track">#47787E8C</color>
+    <color name="color_banner_fade_mid">#C7FFFFFF</color>
+    <color name="color_banner_fade_end">#26FFFFFF</color>
+
+    <!-- Page glows: radial-gradient(rgba(1, 116, 252,.10 / .14 / .16) -> transparent) -->
+    <color name="color_glow_main">#1A0174FC</color>
+    <color name="color_glow_onboarding">#240174FC</color>
+    <color name="color_glow_splash">#290174FC</color>
+    <color name="color_glow_clear">#000174FC</color>
+
+</resources>

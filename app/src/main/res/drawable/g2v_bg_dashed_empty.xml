@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "no playlists in this filter" box: no fill, 1px dashed #E1E4EA, 22px radius.
+     A 1px CSS dashed border is drawn with 3px dashes and ~2px gaps, so the pattern is in dp (1dp = 1 design px) like the hairline itself. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/_17sdp" />
+    <stroke
+        android:width="@dimen/stroke_width"
+        android:color="@color/color_stroke"
+        android:dashWidth="3dp"
+        android:dashGap="2dp" />
+</shape>

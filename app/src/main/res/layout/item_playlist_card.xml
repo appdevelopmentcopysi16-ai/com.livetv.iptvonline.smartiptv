@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Playlist grid card. Design: white + 1px #E7E9EE, 22px radius; 100px collage inset 6px; 12px / 12px / 14px / 14px caption.
+     Side margins are 4sdp (start) + 5sdp (end) so two cells sit 9sdp (12px) apart; bottom 5sdp + next top 4sdp = the 12px row gap. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_4sdp"
+    android:layout_marginTop="@dimen/_4sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginBottom="@dimen/_5sdp"
+    android:background="@drawable/bg_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <!-- collage: 100px high, 17px radius, two tiles 3px apart, dark scrim over both -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_75sdp"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:background="@drawable/bg_thumb_17"
+        android:clipToOutline="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <com.livetv.iptvonline.smartiptv.IPTV.ui.common.ChannelThumbView
+                android:id="@+id/thumb1"
+                android:theme="@style/ThemeOverlay.IPTV.Thumb.Collage"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/g2_bg_thumb_gradient"
+                app:tileIconSize="@dimen/_21sdp"
+                app:tileSize="@dimen/_31sdp" />
+
+            <View
+                android:layout_width="@dimen/_2sdp"
+                android:layout_height="match_parent"
+                android:background="@color/color_surface" />
+
+            <com.livetv.iptvonline.smartiptv.IPTV.ui.common.ChannelThumbView
+                android:id="@+id/thumb2"
+                android:theme="@style/ThemeOverlay.IPTV.Thumb.Collage"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/g2_bg_thumb_gradient"
+                app:tileIconSize="@dimen/_21sdp"
+                app:tileSize="@dimen/_31sdp" />
+        </LinearLayout>
+
+        <!-- linear-gradient(180deg, .35, 0 at 40%, .55) over both tiles (the tiles carry no scrim of their own) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/g2_bg_scrim_card" />
+
+        <!-- edit | delete pill: top-right 6px, 36px high, rgba(11,13,22,.72), 12px radius; 34px buttons, 18px glyphs, 1px #D3D7DF divider -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_27sdp"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/_5sdp"
+            android:background="@drawable/g2_bg_edit_badge"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_2sdp"
+            android:paddingEnd="@dimen/_2sdp">
+
+            <ImageView
+                android:id="@+id/btnEdit"
+                android:layout_width="@dimen/_26sdp"
+                android:layout_height="@dimen/_26sdp"
+                android:background="@drawable/bg_ripple_circle"
+                android:contentDescription="@string/cd_edit_playlist"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_edit"
+                app:tint="@color/color_on_media" />
+
+            <View
+                android:layout_width="@dimen/stroke_width"
+                android:layout_height="@dimen/_12sdp"
+                android:background="@color/color_handle" />
+
+            <ImageView
+                android:id="@+id/btnDelete"
+                android:layout_width="@dimen/_26sdp"
+                android:layout_height="@dimen/_26sdp"
+                android:background="@drawable/bg_ripple_circle"
+                android:contentDescription="@string/cd_delete_playlist"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_delete"
+                app:tint="@color/color_error_soft" />
+        </LinearLayout>
+
+        <!-- category tile: bottom-left 8px, 38px, 12px radius, gradient + soft shadow, 21px filled glyph -->
+        <FrameLayout
+            android:layout_width="@dimen/_29sdp"
+            android:layout_height="@dimen/_29sdp"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="@dimen/_6sdp"
+            android:background="@drawable/bg_gradient_12_shadow">
+
+            <ImageView
+                android:id="@+id/ivIcon"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_video_library"
+                app:tint="@color/color_on_media" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- caption: 14 / 12 / 14 / 12px padding (+1px border), name 16px, count 12.5px, source 11.5px, chevron tile 36px -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_11sdp"
+        android:paddingTop="@dimen/_9sdp"
+        android:paddingEnd="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_11sdp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvName"
+                style="@style/Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_button" />
+
+            <TextView
+                android:id="@+id/tvCount"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/tvSource"
+                style="@style/Text.Accent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:drawablePadding="@dimen/_3sdp"
+                android:drawableTint="@color/color_accent_light"
+                android:gravity="center_vertical" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/_27sdp"
+            android:layout_height="@dimen/_27sdp"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_more_button"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/_5sdp"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/color_text_primary" />
+    </LinearLayout>
+</LinearLayout>

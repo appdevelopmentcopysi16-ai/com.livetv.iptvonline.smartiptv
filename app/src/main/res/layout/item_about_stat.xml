@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design About stat row: 48 high (36 sdp), 14 side padding, label 14 secondary + value 14/600. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_36sdp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_11sdp"
+    android:paddingEnd="@dimen/_11sdp">
+
+    <TextView
+        android:id="@+id/tvLabel"
+        style="@style/Text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/_11sdp" />
+
+    <TextView
+        android:id="@+id/tvValue"
+        style="@style/Text.Semibold"
+        android:textColor="@color/color_text_primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_11sdp" />
+</LinearLayout>

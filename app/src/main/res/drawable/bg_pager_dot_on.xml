@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- onboarding pager dot, active: 24 x 8px gradient pill (size it _18sdp x _6sdp) -->
+    <gradient android:startColor="@color/color_gradient_start" android:endColor="@color/color_gradient_end" android:angle="315" />
+    <corners android:radius="@dimen/_3sdp" />
+</shape>

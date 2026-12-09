@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- active filter chip: gradient, 14px radius -->
+    <gradient android:startColor="@color/color_gradient_start" android:endColor="@color/color_gradient_end" android:angle="315" />
+    <corners android:radius="@dimen/radius_chip" />
+</shape>

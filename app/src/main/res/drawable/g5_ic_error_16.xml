@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- inline field-error glyph: 16px (_12sdp) box around the shared ic_error (design: error icon 16px, 6px gap to the label) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/_12sdp"
+        android:height="@dimen/_12sdp"
+        android:drawable="@drawable/ic_error"
+        android:gravity="center" />
+</layer-list>

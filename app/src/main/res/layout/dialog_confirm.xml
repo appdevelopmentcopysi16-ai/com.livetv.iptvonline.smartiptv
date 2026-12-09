@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design "Delete dialog": 24 card (white, 1px #E1E4EA), 24 padding, 52 tile (r18, 12% red) + 28 glyph, title 20/600, desc 14.5 / 1.5,
+     two 52 high buttons with a 10 gap (margin-top 12 + 10 flex gap = 22 under the description). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:orientation="vertical"
+    android:padding="@dimen/_18sdp">
+
+    <ImageView
+        android:layout_width="@dimen/_39sdp"
+        android:layout_height="@dimen/_39sdp"
+        android:background="@drawable/bg_tile_accent_18"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/_9sdp"
+        android:src="@drawable/ic_delete"
+        app:tint="@color/color_accent_light" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        style="@style/Text.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_11sdp" />
+
+    <TextView
+        android:id="@+id/tvDesc"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/_11sdp"
+        app:lineHeight="@dimen/_16sdp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_17sdp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            style="@style/Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_39sdp"
+            android:layout_weight="1"
+            android:minHeight="@dimen/_39sdp"
+            android:text="@string/action_cancel" />
+
+        <TextView
+            android:id="@+id/btnConfirm"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_39sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:minHeight="@dimen/_39sdp" />
+    </LinearLayout>
+</LinearLayout>

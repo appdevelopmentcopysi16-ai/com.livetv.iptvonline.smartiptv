@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- playlist result: 68px row, white + 1px #E7E9EE, 18px radius, 12px padding / gap, 10px between rows -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_51sdp"
+    android:layout_marginTop="@dimen/_4sdp"
+    android:layout_marginBottom="@dimen/_4sdp"
+    android:background="@drawable/bg_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_9sdp"
+    android:paddingEnd="@dimen/_9sdp">
+
+    <!-- 44px tile, brand gradient, 14px radius, 22px white glyph -->
+    <ImageView
+        android:id="@+id/ivIcon"
+        android:layout_width="@dimen/_33sdp"
+        android:layout_height="@dimen/_33sdp"
+        android:background="@drawable/bg_gradient_14"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/_8sdp"
+        android:src="@drawable/ic_video_library"
+        app:tint="@color/white" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- 15px / 600 -->
+        <TextView
+            android:id="@+id/tvName"
+            style="@style/Text.BodyStrong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/color_text_primary" />
+
+        <!-- 12.5px / #666C7A -->
+        <TextView
+            android:id="@+id/tvMeta"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <!-- 22px chevron, #666C7A -->
+    <ImageView
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right"
+        app:tint="@color/color_text_secondary" />
+</LinearLayout>

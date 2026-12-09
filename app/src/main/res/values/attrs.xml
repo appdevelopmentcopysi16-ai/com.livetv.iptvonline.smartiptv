@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ChannelThumbView">
+        <!-- Side of the rounded placeholder tile. -->
+        <attr name="tileSize" format="dimension" />
+        <!-- Side of the glyph inside the tile. -->
+        <attr name="tileIconSize" format="dimension" />
+        <!-- Show the "NO PREVIEW" caption under the tile. -->
+        <attr name="showCaption" format="boolean" />
+        <!-- Padding around the logo. -->
+        <attr name="logoPadding" format="dimension" />
+    </declare-styleable>
+
+    <!-- Theme attributes read by layout/view_thumb.xml (the ChannelThumbView internals). The app themes define the default (grid card)
+         look; a ChannelThumbView picks another look with android:theme="@style/ThemeOverlay.IPTV.Thumb.*" (no code involved). -->
+    <!-- drawable behind the "no preview" glyph -->
+    <attr name="iptvThumbTile" format="reference" />
+    <!-- tint of the "no preview" glyph -->
+    <attr name="iptvThumbGlyph" format="color|reference" />
+    <!-- dark gradient laid over the top of the thumbnail -->
+    <attr name="iptvThumbScrim" format="reference" />
+</resources>

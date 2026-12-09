@@ -1,0 +1,5 @@
+<!-- heart over a thumbnail / video: #FF4D52 when saved, white when not -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/color_fav_media" />
+    <item android:color="@color/color_on_media" />
+</selector>

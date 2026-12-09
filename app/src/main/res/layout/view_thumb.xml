@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inflated by ChannelThumbView: gradient base (from the host's background), placeholder, logo, top scrim.
+     Placeholder = glyph tile + glyph (#0174FC) + optional "NO PREVIEW" caption (12px / 600 / +0.06em, rgba(215,40,46,.7)); tile / glyph sizes come
+     from the host (tileSize / tileIconSize). The tile drawable, the glyph tint and the top scrim are THEME attributes (iptvThumbTile / iptvThumbGlyph /
+     iptvThumbScrim) so a host can switch look with android:theme="@style/ThemeOverlay.IPTV.Thumb.*": default = grid card (46px tile r15, scrim .45 -> 0 at 45%),
+     Card = 64px tile r20 + scrim to 40%, Bare / Hero / Collage = glyph only, Hidden = nothing. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/thumbPlaceholder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/thumbPlaceholderTile"
+            android:layout_width="@dimen/_35sdp"
+            android:layout_height="@dimen/_35sdp"
+            android:background="?attr/iptvThumbTile">
+
+            <ImageView
+                android:id="@+id/thumbPlaceholderIcon"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_live_tv"
+                app:tint="?attr/iptvThumbGlyph" />
+        </FrameLayout>
+
+        <!-- 12px / 600 / +0.06em / rgba(215,40,46,.7), 10px below the tile -->
+        <TextView
+            android:id="@+id/thumbCaption"
+            style="@style/Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:alpha="0.7"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:letterSpacing="0.06"
+            android:text="@string/thumb_no_preview"
+            android:textColor="@color/color_thumb_icon"
+            android:visibility="visible" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/thumbImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/cd_logo"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/iptvThumbScrim" />
+</merge>

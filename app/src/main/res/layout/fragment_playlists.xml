@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+    <!-- Design: 8px top, 20px side gutters, 22px between the page sections.
+         No bottom padding: the design's scroller ends 32px above the floating nav (112px padding - 68px nav - 12px margin); the nav container
+         already leaves 24px above the nav and the last card / row adds its own 5sdp margin. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="0dp">
+
+        <!-- search pill (52px, white + 1px #E1E4EA) + 52px settings circle, 12px apart -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnSearch"
+                style="@style/Text.Body"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/search_height"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search_pill_button"
+                android:clickable="true"
+                android:drawableStart="@drawable/g2_ic_search_17"
+                android:drawablePadding="@dimen/_8sdp"
+                android:drawableTint="@color/color_text_secondary"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:text="@string/home_search_hint"
+                android:textColor="@color/color_text_secondary" />
+
+            <!-- 24px glyph (the 18sdp vector, drawn unscaled) dead-centre in the 52px circle (39sdp is odd, so padding can't centre it) -->
+            <ImageView
+                android:id="@+id/btnSettings"
+                style="@style/IconButton.Large"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:contentDescription="@string/cd_settings"
+                android:padding="0dp"
+                android:scaleType="center"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/color_text_primary" />
+        </LinearLayout>
+
+        <!-- banner: 178px, 24px radius, white + 1px #E7E9EE; photo collage on the right, white fade over it, copy on the left.
+             The hairline is repeated as the FOREGROUND so the fade / photos (which fill the whole banner) never cover it. -->
+        <FrameLayout
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/banner_height"
+            android:layout_marginTop="@dimen/spacing_section"
+            android:background="@drawable/bg_banner"
+            android:clipToOutline="true"
+            android:foreground="@drawable/g2v_bg_banner_stroke">
+
+            <!-- 66% of the banner wide, bleeding 14px past the right edge, 6px (+1px border) from the edges
+                 (the 3x3 grid is built in code with 2sdp margins around every tile) -->
+            <FrameLayout
+                android:id="@+id/bannerCollage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:layout_marginStart="@dimen/_101sdp"
+                android:layout_marginEnd="@dimen/_minus10sdp"
+                android:paddingStart="@dimen/_2sdp"
+                android:paddingTop="@dimen/_3sdp"
+                android:paddingEnd="@dimen/_2sdp"
+                android:paddingBottom="@dimen/_3sdp" />
+
+            <View
+                android:id="@+id/bannerFade"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- left: 20px (+1px border), vertically centred, 6px gaps, max 220px wide -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:gravity="center_vertical"
+                android:maxWidth="@dimen/_165sdp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_18sdp"
+                    android:background="@drawable/bg_banner_badge"
+                    android:drawableStart="@drawable/bg_dot_live"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:gravity="center_vertical"
+                    android:letterSpacing="0.06"
+                    android:paddingStart="@dimen/_7sdp"
+                    android:paddingEnd="@dimen/_7sdp"
+                    android:text="@string/banner_badge"
+                    android:textColor="@color/color_accent_soft"
+                    android:textSize="@dimen/text_micro" />
+
+                <TextView
+                    style="@style/Text.Hero"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/banner_title"
+                    android:textColor="@color/color_text_primary" />
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/brand_tagline"
+                    android:textColor="@color/color_text_soft" />
+
+                <!-- 12.5px #666C7A, 12px below the tagline (6px gap + 6px margin) -->
+                <TextView
+                    android:id="@+id/tvBannerStats"
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_9sdp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- section header: "Your playlists" 20px / 600 + count 13px, view toggle on the right -->
+        <LinearLayout
+            android:id="@+id/sectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_section"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 12px gap to the toggle -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_your_playlists"
+                    android:textColor="@color/color_text_primary" />
+
+                <TextView
+                    android:id="@+id/tvPlaylistCount"
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/viewToggle"
+                layout="@layout/view_view_toggle" />
+        </LinearLayout>
+
+        <!-- filter chips: 14px below the header, 8px apart -->
+        <LinearLayout
+            android:id="@+id/filterRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_card"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/chipAll"
+                layout="@layout/item_category_chip" />
+
+            <include
+                android:id="@+id/chipUrl"
+                layout="@layout/item_category_chip" />
+
+            <include
+                android:id="@+id/chipFile"
+                layout="@layout/item_category_chip" />
+        </LinearLayout>
+
+        <!-- 22px below the chips = 13sdp + the 4sdp top margin of every card / row.
+             Cards / rows carry 4sdp (start) / 5sdp (end) side margins, cancelled here, so the 2-column gap is 9sdp (12px). -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPlaylists"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_minus4sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_minus5sdp"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+        <!-- first-run empty state: 21sdp content inset (20px gutter + 8px) = the 15sdp page padding cancelled + 21sdp of the view's own padding -->
+        <include
+            android:id="@+id/emptyAll"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_minus15sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_minus15sdp"
+            android:visibility="gone" />
+
+        <!-- default playlists are being added -->
+        <LinearLayout
+            android:id="@+id/viewSeeding"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_46sdp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="@dimen/_31sdp"
+                android:layout_height="@dimen/_31sdp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/color_accent_light" />
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="@string/seeding_title"
+                android:textColor="@color/color_text_primary" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center"
+                android:text="@string/seeding_desc"
+                android:textColor="@color/color_text_secondary" />
+        </LinearLayout>
+
+        <!-- filter has no matches: dashed 1px #E1E4EA box, 22px radius, 28px / 20px padding (+1px border), 8px gaps -->
+        <LinearLayout
+            android:id="@+id/emptyFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_section"
+            android:background="@drawable/g2v_bg_dashed_empty"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingTop="@dimen/_22sdp"
+            android:paddingEnd="@dimen/_16sdp"
+            android:paddingBottom="@dimen/_22sdp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_filter_list_off"
+                app:tint="@color/color_accent_light" />
+
+            <TextView
+                android:id="@+id/tvEmptyFilterTitle"
+                style="@style/Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:gravity="center"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_button" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:gravity="center"
+                android:text="@string/empty_filter_desc" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

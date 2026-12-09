@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash loader bar (design 01): the sliding bar of the 120 x 4px track = 40% wide (48px), radius 2px,
+     fill linear-gradient(#0174FC -> #015FCF). Viewport = the 120 x 4px track, so 1 unit = 1 design px.
+     Parked at translateX(-100%) (= -48, off the left edge) until g1v_loader_indeterminate animates it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="@dimen/_90sdp"
+    android:height="@dimen/_3sdp"
+    android:viewportWidth="120"
+    android:viewportHeight="4">
+
+    <group
+        android:name="bar"
+        android:translateX="-48">
+        <path android:pathData="M2,0H46A2,2 0 0 1 46,4H2A2,2 0 0 1 2,0Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="@color/color_gradient_end"
+                    android:endX="48"
+                    android:endY="0"
+                    android:startColor="@color/color_gradient_start"
+                    android:startX="0"
+                    android:startY="0"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

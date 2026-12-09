@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- CSS: linear-gradient(135deg, #0174FC, #015FCF); radius 12px (36-38px playlist tile) -->
+    <gradient android:startColor="@color/color_gradient_start" android:endColor="@color/color_gradient_end" android:angle="315" />
+    <corners android:radius="@dimen/_9sdp" />
+</shape>

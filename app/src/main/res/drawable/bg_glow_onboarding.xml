@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CSS: radial-gradient(80% 60% at 50% 45%, rgba(229,56,59,.14) 0%, transparent 70%) behind the 470px illustration area of the onboarding pages.
+     True ellipse (see bg_splash_glow): drawable-nodpi/tex_glow_onboarding.png, centre 50% / 45%, fall-off to 0 at 56% of the width / 42% of the height. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filter="true"
+    android:gravity="fill"
+    android:src="@drawable/tex_glow_onboarding" />

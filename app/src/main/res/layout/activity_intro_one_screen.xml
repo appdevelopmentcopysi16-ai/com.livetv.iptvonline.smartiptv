@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Select Language (design 02): plain #F5F6F8 page, header (16px top / 20px sides, 28px title, 15px sub, 6px gap),
+     search (20px top / 12px bottom), list (4px top, 20px sides, 10px gap), footer (12px top / 16px bottom), 56px gradient CTA. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app_screen"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        style="@style/Text.Display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:text="Select Language" />
+
+    <TextView
+        style="@style/Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:text="Choose your preferred app language."
+        android:textColor="@color/color_text_secondary" />
+
+    <include layout="@layout/layout_language_search" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLanguage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/_3sdp"
+        android:paddingBottom="@dimen/_4sdp" />
+
+    <TextView
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:background="@drawable/bg_button_primary"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Start"
+        android:textColor="@color/color_on_primary"
+        android:textSize="@dimen/text_button" />
+
+    <com.livetv.iptvonline.smartiptv.Main.adsmanege.manegeView.BigNativeViewAds
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

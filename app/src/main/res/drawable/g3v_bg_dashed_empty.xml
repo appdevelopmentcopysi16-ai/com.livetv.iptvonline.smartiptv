@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- "No channels here" box: no fill, 1px dashed #E1E4EA, 22px radius. Chrome draws a 1px dashed border as 3px dashes with 2px gaps
+         (dp, like the 1dp hairline: 1 design px = 1dp on the 393dp canvas). -->
+    <corners android:radius="@dimen/_17sdp" />
+    <stroke
+        android:width="@dimen/stroke_width"
+        android:color="@color/color_stroke"
+        android:dashWidth="3dp"
+        android:dashGap="2dp" />
+</shape>

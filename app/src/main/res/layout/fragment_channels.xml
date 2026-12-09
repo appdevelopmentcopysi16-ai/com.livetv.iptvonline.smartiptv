@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Page gutter is 20px (15sdp) = 11/10 here + 4/5 on every item (the 4/5 split gives grid cells an exact 12px gap).
+         clipChildren=false: the header row holds the category chip strip, which bleeds out of the header's own bounds (into this
+         list's 11/10 gutter) to the screen edges like the design's full-width scroller; with the default clipChildren=true the
+         RecyclerView clips the header to its bounds and scrolled chips would vanish 15px before the screen edge.
+         Bottom: the floating nav sits OUTSIDE this scroll area (activity_home_screen_two stacks it below the fragment container,
+         its FAB overhang already included), so the design's 112px end-of-list clearance (= nav 80px + FAB 24px + 8px) is met by the
+         last item's own bottom margin; the generic list_bottom_padding would add another ~24px. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvChannels"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/_11sdp"
+        android:paddingEnd="@dimen/_10sdp" />
+</FrameLayout>

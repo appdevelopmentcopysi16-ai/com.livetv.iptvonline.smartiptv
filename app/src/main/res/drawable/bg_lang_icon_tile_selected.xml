@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- language code tile, SELECTED (42px): gradient, 13px radius, white code -->
+    <gradient android:startColor="@color/color_gradient_start" android:endColor="@color/color_gradient_end" android:angle="315" />
+    <corners android:radius="@dimen/_10sdp" />
+</shape>

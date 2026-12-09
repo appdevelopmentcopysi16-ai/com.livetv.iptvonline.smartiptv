@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Text" parent="">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_regular</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <!-- Text that sits on dark scrims / video (badges, player overlay): stays white in the light theme -->
+    <style name="Text.OnMedia" parent="Text">
+        <item name="android:textColor">@color/color_on_media</item>
+    </style>
+    <style name="Text.Semibold" parent="Text">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <!-- 28px / 600 / -0.02em: screen titles ("Channels", "Select Language"), onboarding title, splash name -->
+    <style name="Text.Display" parent="Text">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <!-- 26px / 600 / -0.02em: playlist banner title -->
+    <style name="Text.Hero" parent="Text">
+        <item name="android:textSize">@dimen/text_hero</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <!-- 22px / 600: empty-state title, player channel name -->
+    <style name="Text.Headline" parent="Text">
+        <item name="android:textSize">@dimen/text_headline</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <!-- 20px / 600: header title, sheet / dialog title -->
+    <style name="Text.Title" parent="Text">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <!-- 18px / 600: channel name on a card, player top bar -->
+    <style name="Text.TitleSmall" parent="Text">
+        <item name="android:textSize">@dimen/text_title_sm</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <!-- 17px / 600: section titles -->
+    <style name="Text.Subtitle" parent="Text">
+        <item name="android:textSize">@dimen/text_subtitle</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <!-- 15px / 400 -->
+    <style name="Text.Body" parent="Text">
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
+    <!-- 15px / 600: row titles, setting labels -->
+    <style name="Text.BodyStrong" parent="Text.Body">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <!-- 13px / 400 / secondary -->
+    <style name="Text.Label" parent="Text">
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="android:textColor">@color/color_text_secondary</item>
+    </style>
+    <!-- 12-12.5px / 400 / secondary: counts, categories, captions -->
+    <style name="Text.Caption" parent="Text">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/color_text_secondary</item>
+    </style>
+    <!-- 12px / 600 / +0.06em / tertiary: GENERAL, PLAYBACK, RECENTLY WATCHED -->
+    <style name="Text.Section" parent="Text">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">@color/color_text_tertiary</item>
+    </style>
+    <!-- 12.5-13px accent line (category / source / "5m ago"): #D7282E -->
+    <style name="Text.Accent" parent="Text">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/color_accent_light</item>
+    </style>
+    <!-- 13px error line, #E5383B, 16px icon 6px to the left -->
+    <style name="Text.Error" parent="Text">
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="android:textColor">@color/color_error</item>
+        <item name="android:drawablePadding">@dimen/_5sdp</item>
+    </style>
+
+    <!-- Buttons: 56px high, 18px radius, 16px / 600 -->
+    <style name="Button.Primary" parent="Text">
+        <item name="android:textColor">@color/color_on_primary</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:drawablePadding">@dimen/_5sdp</item>
+        <item name="android:paddingStart">@dimen/spacing_xl</item>
+        <item name="android:paddingEnd">@dimen/spacing_xl</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <!-- #F2F3F6 + 1px #E1E4EA, dark label: Cancel / Close / Not now / Explore channels -->
+    <style name="Button.Secondary" parent="Button.Primary">
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:background">@drawable/bg_button_secondary</item>
+    </style>
+    <!-- white + 1px #E1E4EA, 14px / 600: Import URL / Upload M3U -->
+    <style name="Button.Outline" parent="Button.Primary">
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:background">@drawable/bg_button_outline</item>
+        <item name="android:textSize">@dimen/text_body_small</item>
+    </style>
+    <!-- solid #E5383B, white label: Delete / Clear -->
+    <style name="Button.Danger" parent="Button.Primary">
+        <item name="android:textColor">@color/color_on_primary</item>
+        <item name="android:background">@drawable/bg_button_danger</item>
+    </style>
+    <!-- link style: 14px / 600 / #D7282E ("See all", "Choose a different file") -->
+    <style name="Button.Text" parent="Text">
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/color_accent_light</item>
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Round icon buttons: 44px white circle + 1px #E1E4EA, 22px glyph -->
+    <style name="IconButton" parent="">
+        <item name="android:layout_width">@dimen/back_button</item>
+        <item name="android:layout_height">@dimen/back_button</item>
+        <item name="android:padding">@dimen/_8sdp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="tint">@color/color_text_primary</item>
+    </style>
+    <!-- 52px circle, 24px glyph (search / settings) -->
+    <style name="IconButton.Large">
+        <item name="android:layout_width">@dimen/circle_button</item>
+        <item name="android:layout_height">@dimen/circle_button</item>
+        <item name="android:padding">@dimen/_11sdp</item>
+    </style>
+    <style name="IconButton.Plain" parent="">
+        <item name="android:layout_width">@dimen/touch_target</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:padding">@dimen/_8sdp</item>
+        <item name="android:background">@drawable/bg_ripple_circle</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- count badge inside a chip: min 22x22, 12px / 600, 8px radius -->
+    <style name="ChipCount" parent="Text">
+        <item name="android:minWidth">@dimen/_17sdp</item>
+        <item name="android:minHeight">@dimen/_17sdp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_chip_count</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:paddingStart">@dimen/_5sdp</item>
+        <item name="android:paddingEnd">@dimen/_5sdp</item>
+    </style>
+
+    <!-- input text 15px, placeholder #9AA0AD -->
+    <style name="Input" parent="Text">
+        <item name="android:background">@null</item>
+        <item name="android:textColorHint">@color/color_text_hint</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:importantForAutofill" tools:targetApi="26">no</item>
+        <item name="android:textCursorDrawable">@drawable/cursor_accent</item>
+    </style>
+
+    <attr name="icon_color" format="color|reference" />
+
+
+
+</resources>

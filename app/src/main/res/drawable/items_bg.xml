@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- unselected language row: white + 1px #E7E9EE, 18px radius -->
+    <solid android:color="@color/color_surface" />
+    <corners android:radius="@dimen/_14sdp" />
+    <stroke
+        android:width="@dimen/stroke_width"
+        android:color="@color/color_stroke_card" />
+</shape>

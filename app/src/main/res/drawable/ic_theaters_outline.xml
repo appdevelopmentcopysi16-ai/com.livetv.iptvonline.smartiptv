@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "theaters" (FILL 0): two edge bars, outlined centre frame and sprocket tabs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_18sdp"
+    android:height="@dimen/_18sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M5,4V20M19,4V20M9,4H15V20H9Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M6,6H8M6,10H8M6,14H8M6,18H8M16,6H18M16,10H18M16,14H18M16,18H18"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2" />
+</vector>

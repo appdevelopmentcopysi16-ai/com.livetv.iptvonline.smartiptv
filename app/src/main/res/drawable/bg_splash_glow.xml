@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CSS: radial-gradient(70% 45% at 50% 40%, rgba(1, 116, 252,.16) 0%, transparent 70%) over the area below the status bar.
+     A true ellipse: a GradientDrawable radial is always a circle, so the glow is a 256 x 256 alpha texture (drawable-nodpi/tex_glow_splash.png:
+     centre 50% / 40%, linear fall-off to 0 at 49% of the width / 31.5% of the height = 70% of the CSS radii) stretched to the view bounds,
+     which keeps the radii proportional to the view's width / height exactly like the CSS percentages. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filter="true"
+    android:gravity="fill"
+    android:src="@drawable/tex_glow_splash" />

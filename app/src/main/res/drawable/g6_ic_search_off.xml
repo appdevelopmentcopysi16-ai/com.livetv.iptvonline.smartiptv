@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- search_off glyph (magnifier with a cross in the lens), drawn with rounded strokes to match Material Symbols Rounded.
+     White so it can be tinted. 24 viewport = the 22px icon box of the design. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_18sdp"
+    android:height="@dimen/_18sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- lens -->
+    <path
+        android:pathData="M15.5,9.5a6,6 0,1 1,-12 0a6,6 0,1 1,12 0"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- handle -->
+    <path
+        android:pathData="M14,14L20,20"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- cross inside the lens -->
+    <path
+        android:pathData="M7.4,7.4L11.6,11.6M11.6,7.4L7.4,11.6"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+</vector>

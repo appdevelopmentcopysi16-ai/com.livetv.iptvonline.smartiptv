@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fullscreen (landscape) overlay. Same ids as layout/view_player_overlay plus the top bar.
+     Design (design px -> sdp x0.75): top bar 24px sides / 18px top, 12px gaps, 44px circles (back .55 black, heart bare),
+     17px/600 name + 12.5px sub at 82% white; centre row 56 - 76 - 56px circles with 44px gaps (34 / 44px glyphs);
+     lock + exit-fullscreen 48px circles at 24 / 18; "Tap to unlock" pill 48px high; loading veil .55 with a 44px spinner;
+     error veil .88: 34px glyph, 18px/600 title, 44px "Retry" (red gradient, 14px radius) + "Exit fullscreen" (white .14) buttons. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/dim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_player_dim" />
+
+    <FrameLayout
+        android:id="@+id/layoutControls"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/fullTopBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_18sdp"
+            android:paddingTop="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_18sdp">
+
+            <ImageView
+                android:id="@+id/btnBackFull"
+                android:layout_width="@dimen/_33sdp"
+                android:layout_height="@dimen/_33sdp"
+                android:background="@drawable/g7_bg_circle_scrim_55"
+                android:contentDescription="@string/cd_back"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/color_on_media" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvFullName"
+                    style="@style/Text.OnMedia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:maxLines="1"
+                    android:textSize="@dimen/_13sdp" />
+
+                <TextView
+                    android:id="@+id/tvFullSub"
+                    style="@style/Text.OnMedia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/color_on_media_soft"
+                    android:textSize="@dimen/_9sdp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/badgeLive"
+                style="@style/Text.OnMedia"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_21sdp"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:background="@drawable/bg_badge"
+                android:drawableStart="@drawable/bg_dot_live"
+                android:drawablePadding="@dimen/_5sdp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_8sdp"
+                android:text="@string/label_live"
+                android:textSize="@dimen/_9sdp" />
+
+            <ImageView
+                android:id="@+id/btnFavorite"
+                android:layout_width="@dimen/_33sdp"
+                android:layout_height="@dimen/_33sdp"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:background="@drawable/bg_ripple_circle"
+                android:contentDescription="@string/cd_favorite"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/sel_favorite"
+                app:tint="@color/selector_fav_tint_media" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnPrev"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_circle_control"
+                android:contentDescription="@string/cd_previous"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_skip_previous"
+                app:tint="@color/color_on_media" />
+
+            <ImageView
+                android:id="@+id/btnPlayPause"
+                android:layout_width="@dimen/_57sdp"
+                android:layout_height="@dimen/_57sdp"
+                android:layout_marginStart="@dimen/_33sdp"
+                android:layout_marginEnd="@dimen/_33sdp"
+                android:background="@drawable/bg_circle_play"
+                android:contentDescription="@string/cd_play_pause"
+                android:padding="@dimen/_12sdp"
+                android:src="@drawable/ic_pause"
+                app:tint="@color/color_on_media" />
+
+            <ImageView
+                android:id="@+id/btnNext"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_circle_control"
+                android:contentDescription="@string/cd_next"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_skip_next"
+                app:tint="@color/color_on_media" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnLock"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_14sdp"
+            android:background="@drawable/bg_circle_control"
+            android:contentDescription="@string/cd_lock"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_lock_open"
+            app:tint="@color/color_on_media" />
+
+        <ImageView
+            android:id="@+id/btnFullscreen"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_14sdp"
+            android:background="@drawable/bg_circle_control"
+            android:contentDescription="@string/player_exit_fullscreen"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_fullscreen_exit"
+            app:tint="@color/color_on_media" />
+    </FrameLayout>
+
+    <!-- "Tap to unlock": 48px high, padding 0 16 0 12, 22px filled lock, 8px gap, 14px / 600 -->
+    <TextView
+        android:id="@+id/btnUnlock"
+        style="@style/Text.OnMedia"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/_18sdp"
+        android:background="@drawable/bg_glass_pill"
+        android:clickable="true"
+        android:drawableStart="@drawable/g7_ic_lock_17"
+        android:drawablePadding="@dimen/_6sdp"
+        android:drawableTint="@color/color_on_media"
+        android:focusable="true"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_9sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:text="@string/player_tap_unlock"
+        android:textSize="@dimen/_11sdp"
+        android:visibility="gone" />
+
+    <!-- loading veil: rgba(5,6,12,.55), 44px spinner (3px ring, red top quarter), 12px gap, 14px label at 82% white -->
+    <LinearLayout
+        android:id="@+id/layoutLoading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_player_loading"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_33sdp"
+            android:indeterminateDrawable="@drawable/g5_anim_spinner"
+            android:indeterminateTint="@null" />
+
+        <TextView
+            android:id="@+id/tvLoading"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:textColor="@color/color_on_media_soft"
+            android:textSize="@dimen/_11sdp" />
+    </LinearLayout>
+
+    <!-- error veil: rgba(5,6,12,.88). The fullscreen design shows only the glyph, the title and "Retry" / "Exit fullscreen":
+         the description and the prev / next buttons keep their ids (Kotlin uses them) but stay gone here. -->
+    <LinearLayout
+        android:id="@+id/layoutError"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_player_error"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ivErrorIcon"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tv_off"
+            app:tint="@color/color_error" />
+
+        <TextView
+            android:id="@+id/tvErrorTitle"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center"
+            android:textSize="@dimen/_14sdp" />
+
+        <TextView
+            android:id="@+id/tvErrorDesc"
+            style="@style/Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:gravity="center"
+            android:textColor="@color/color_on_media_soft"
+            android:textSize="@dimen/_10sdp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_11sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnErrorPrev"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/bg_tile_raised_12"
+                android:contentDescription="@string/cd_previous"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_skip_previous_outline"
+                android:visibility="gone"
+                app:tint="@color/color_on_media" />
+
+            <TextView
+                android:id="@+id/btnRetry"
+                style="@style/Text.OnMedia"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_33sdp"
+                android:background="@drawable/bg_gradient_14"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center"
+                android:paddingStart="@dimen/_15sdp"
+                android:paddingEnd="@dimen/_15sdp"
+                android:text="@string/action_retry"
+                android:textSize="@dimen/_11sdp" />
+
+            <ImageView
+                android:id="@+id/btnErrorNext"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/bg_tile_raised_12"
+                android:contentDescription="@string/cd_next"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_skip_next_outline"
+                android:visibility="gone"
+                app:tint="@color/color_on_media" />
+
+            <TextView
+                android:id="@+id/btnErrorExit"
+                style="@style/Text.OnMedia"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_33sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:background="@drawable/bg_tile_media_14"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center"
+                android:paddingStart="@dimen/_15sdp"
+                android:paddingEnd="@dimen/_15sdp"
+                android:text="@string/player_exit_fullscreen"
+                android:textSize="@dimen/_11sdp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

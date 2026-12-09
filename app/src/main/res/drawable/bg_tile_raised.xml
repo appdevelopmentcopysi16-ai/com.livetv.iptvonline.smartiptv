@@ -1,0 +1,6 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- 60px drop-zone upload tile: #F2F3F6 + 1px #E1E4EA, 20px radius (red glyph) -->
+    <solid android:color="@color/color_surface_raised" />
+    <corners android:radius="@dimen/_15sdp" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_stroke" />
+</shape>

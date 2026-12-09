@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design: white container + 1px #E1E4EA, 14px radius, 3px padding + 1px border (= 3sdp), 2px gap; 40px buttons (11px radius), 21px glyph.
+     The 2px gap is the END margin of every button but the last, so it stays symmetric when the first button is hidden (GONE). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_segment_group"
+    android:orientation="horizontal"
+    android:padding="@dimen/_3sdp">
+
+    <ImageView
+        android:id="@+id/btnViewCards"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_2sdp"
+        android:background="@drawable/bg_segment"
+        android:contentDescription="@string/cd_view_cards"
+        android:padding="@dimen/_7sdp"
+        android:src="@drawable/sel_view_agenda"
+        app:tint="@color/selector_segment_icon" />
+
+    <ImageView
+        android:id="@+id/btnViewGrid"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_2sdp"
+        android:background="@drawable/bg_segment"
+        android:contentDescription="@string/cd_view_grid"
+        android:padding="@dimen/_7sdp"
+        android:src="@drawable/sel_grid_view"
+        app:tint="@color/selector_segment_icon" />
+
+    <ImageView
+        android:id="@+id/btnViewList"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:background="@drawable/bg_segment"
+        android:contentDescription="@string/cd_view_list"
+        android:padding="@dimen/_7sdp"
+        android:src="@drawable/sel_view_list"
+        app:tint="@color/selector_segment_icon" />
+</LinearLayout>

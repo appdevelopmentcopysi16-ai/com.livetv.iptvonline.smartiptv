@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app_screen"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            style="@style/IconButton"
+            android:contentDescription="@string/cd_back"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_9sdp"
+            android:text="@string/settings_title" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/_18sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- PLAYBACK -->
+            <TextView
+                style="@style/Text.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/_3sdp"
+                android:text="@string/settings_section_playback" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_group_card"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowResume"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivResume"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_8sdp"
+                        android:src="@drawable/ic_set_resume"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvResumeTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_resume" />
+
+                    <com.livetv.iptvonline.smartiptv.IPTV.ui.common.PillSwitch
+                        android:id="@+id/switchResume"
+                        android:layout_width="@dimen/_37sdp"
+                        android:layout_height="@dimen/_21sdp"
+                        android:clickable="false"
+                        android:focusable="false" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_52sdp"
+                    android:background="@color/color_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowHardware"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivHardware"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_7sdp"
+                        android:src="@drawable/ic_set_chip"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvHardwareTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_hardware" />
+
+                    <com.livetv.iptvonline.smartiptv.IPTV.ui.common.PillSwitch
+                        android:id="@+id/switchHardware"
+                        android:layout_width="@dimen/_37sdp"
+                        android:layout_height="@dimen/_21sdp"
+                        android:clickable="false"
+                        android:focusable="false" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <include layout="@layout/reso_layout_big_native" />
+
+            <!-- PLAYLIST MANAGEMENT -->
+            <TextView
+                style="@style/Text.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:paddingStart="@dimen/_3sdp"
+                android:text="@string/settings_section_playlists" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_group_card"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowManage"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivManage"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_8sdp"
+                        android:src="@drawable/ic_set_playlist"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvManageTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_manage_playlists" />
+
+                    <TextView
+                        android:id="@+id/tvManageValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivManageTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_52sdp"
+                    android:background="@color/color_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowRefresh"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivRefresh"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_8sdp"
+                        android:src="@drawable/ic_set_refresh"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvRefreshTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_refresh_playlists" />
+
+                    <TextView
+                        android:id="@+id/tvRefreshValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivRefreshTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_52sdp"
+                    android:background="@color/color_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowClearHistory"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivClearHistory"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_error"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_6sdp"
+                        android:src="@drawable/ic_set_history_off"
+                        app:tint="@color/color_error" />
+
+                    <TextView
+                        android:id="@+id/tvClearHistoryTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_clear_history" />
+
+                    <TextView
+                        android:id="@+id/tvClearHistoryValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivClearHistoryTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ABOUT -->
+            <TextView
+                style="@style/Text.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:paddingStart="@dimen/_3sdp"
+                android:text="@string/settings_section_about" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_group_card"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowPrivacy"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivPrivacy"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_7sdp"
+                        android:src="@drawable/ic_set_shield"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvPrivacyTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_privacy" />
+
+                    <TextView
+                        android:id="@+id/tvPrivacyValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivPrivacyTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_52sdp"
+                    android:background="@color/color_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivRate"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_7sdp"
+                        android:src="@drawable/ic_set_star"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvRateTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_rate" />
+
+                    <TextView
+                        android:id="@+id/tvRateValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivRateTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_52sdp"
+                    android:background="@color/color_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowShare"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivShare"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_7sdp"
+                        android:src="@drawable/ic_set_share"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvShareTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_share" />
+
+                    <TextView
+                        android:id="@+id/tvShareValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivShareTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_52sdp"
+                    android:background="@color/color_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_49sdp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp">
+
+                    <ImageView
+                        android:id="@+id/ivAbout"
+                        android:layout_width="@dimen/_29sdp"
+                        android:layout_height="@dimen/_29sdp"
+                        android:background="@drawable/bg_tile_accent"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/_7sdp"
+                        android:src="@drawable/ic_set_info"
+                        app:tint="@color/color_accent_light" />
+
+                    <TextView
+                        android:id="@+id/tvAboutTitle"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/settings_about" />
+
+                    <TextView
+                        android:id="@+id/tvAboutValue"
+                        style="@style/Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_11sdp"
+                        android:visibility="visible" />
+
+                    <ImageView
+                        android:id="@+id/ivAboutTrail"
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/black" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <include layout="@layout/reso_layout_bottom_native" />
+
+</LinearLayout>

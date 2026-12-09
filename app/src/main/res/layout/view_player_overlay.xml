@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portrait overlay on top of the 16:9 video. Same ids as layout-land/view_player_overlay.
+     Design (design px -> sdp x0.75): dim rgba(5,6,12,.38); LIVE badge 28px high at 12/12; heart 44px at top-right (8 / 10);
+     centre row 48 - 64 - 48px circles with 28px gaps (30 / 38px glyphs); lock + fullscreen 44px at the bottom corners (6 / 8);
+     "Tap to unlock" pill 44px high; loading veil rgba(5,6,12,.55) with a 44px spinner; error veil rgba(5,6,12,.88). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/dim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_player_dim" />
+
+    <FrameLayout
+        android:id="@+id/layoutControls"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/badgeLive"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_21sdp"
+            android:layout_marginStart="@dimen/_9sdp"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:background="@drawable/bg_badge"
+            android:drawableStart="@drawable/bg_dot_live"
+            android:drawablePadding="@dimen/_5sdp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:text="@string/label_live"
+            android:textSize="@dimen/_9sdp" />
+
+        <ImageView
+            android:id="@+id/btnFavorite"
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_33sdp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:background="@drawable/bg_ripple_circle"
+            android:contentDescription="@string/cd_favorite"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/sel_favorite"
+            app:tint="@color/selector_fav_tint_media" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnPrev"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:background="@drawable/bg_circle_control"
+                android:contentDescription="@string/cd_previous"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_skip_previous"
+                app:tint="@color/color_on_media" />
+
+            <ImageView
+                android:id="@+id/btnPlayPause"
+                android:layout_width="@dimen/_48sdp"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:layout_marginEnd="@dimen/_21sdp"
+                android:background="@drawable/bg_circle_play"
+                android:contentDescription="@string/cd_play_pause"
+                android:padding="@dimen/_10sdp"
+                android:src="@drawable/ic_pause"
+                app:tint="@color/color_on_media" />
+
+            <ImageView
+                android:id="@+id/btnNext"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:background="@drawable/bg_circle_control"
+                android:contentDescription="@string/cd_next"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_skip_next"
+                app:tint="@color/color_on_media" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnLock"
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_33sdp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:background="@drawable/bg_ripple_circle"
+            android:contentDescription="@string/cd_lock"
+            android:scaleType="center"
+            android:src="@drawable/ic_lock_open"
+            app:tint="@color/color_on_media" />
+
+        <ImageView
+            android:id="@+id/btnFullscreen"
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_33sdp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:background="@drawable/bg_ripple_circle"
+            android:contentDescription="@string/cd_fullscreen"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_fullscreen"
+            app:tint="@color/color_on_media" />
+    </FrameLayout>
+
+    <!-- "Tap to unlock": 44px high pill, padding 0 14 0 10, 22px filled lock, 8px gap, 13px / 600 -->
+    <LinearLayout
+        android:id="@+id/btnUnlock"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_33sdp"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:background="@drawable/bg_glass_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_11sdp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="@dimen/_17sdp"
+            android:layout_height="@dimen/_17sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_lock"
+            app:tint="@color/color_on_media" />
+
+        <TextView
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:text="@string/player_tap_unlock"
+            android:textSize="@dimen/_10sdp" />
+    </LinearLayout>
+
+    <!-- loading veil: rgba(5,6,12,.55), 44px spinner (3px ring, red top quarter), 12px gap, 13px label at 82% white -->
+    <LinearLayout
+        android:id="@+id/layoutLoading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_player_loading"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_33sdp"
+            android:indeterminateDrawable="@drawable/g5_anim_spinner"
+            android:indeterminateTint="@null" />
+
+        <TextView
+            android:id="@+id/tvLoading"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:textColor="@color/color_on_media_soft"
+            android:textSize="@dimen/_10sdp" />
+    </LinearLayout>
+
+    <!-- error veil: rgba(5,6,12,.88), padding 0 40px, 30px red glyph, 16px / 600 title, 12.5px / 1.4 text at 72% white,
+         then 40px prev / retry / next with 8px gaps (12px below the text) -->
+    <LinearLayout
+        android:id="@+id/layoutError"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_player_error"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_30sdp"
+        android:paddingEnd="@dimen/_30sdp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ivErrorIcon"
+            android:layout_width="@dimen/_23sdp"
+            android:layout_height="@dimen/_23sdp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tv_off"
+            app:tint="@color/color_error" />
+
+        <TextView
+            android:id="@+id/tvErrorTitle"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center"
+            android:textSize="@dimen/_12sdp" />
+
+        <!-- rgba(255,255,255,.72) is a one-off (no token) -->
+        <TextView
+            android:id="@+id/tvErrorDesc"
+            style="@style/Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:gravity="center"
+            android:textColor="@color/color_on_media_dim"
+            android:textSize="@dimen/_9sdp"
+            app:lineHeight="@dimen/_13sdp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnErrorPrev"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/bg_tile_raised_12"
+                android:contentDescription="@string/cd_previous"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_skip_previous_outline"
+                app:tint="@color/color_on_media" />
+
+            <LinearLayout
+                android:id="@+id/btnRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:background="@drawable/bg_gradient_12"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp">
+
+                <ImageView
+                    android:layout_width="@dimen/_14sdp"
+                    android:layout_height="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_refresh"
+                    app:tint="@color/color_on_media" />
+
+                <TextView
+                    style="@style/Text.OnMedia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:text="@string/action_retry"
+                    android:textSize="@dimen/_11sdp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnErrorNext"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/bg_tile_raised_12"
+                android:contentDescription="@string/cd_next"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_skip_next_outline"
+                app:tint="@color/color_on_media" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

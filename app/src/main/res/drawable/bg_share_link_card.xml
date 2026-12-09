@@ -1,0 +1,6 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- share sheet link card: #F2F3F6 + 1px #E1E4EA, 18px radius -->
+    <solid android:color="@color/color_surface_raised" />
+    <corners android:radius="@dimen/_14sdp" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_stroke" />
+</shape>

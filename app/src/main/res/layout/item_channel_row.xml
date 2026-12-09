@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Channel list row (design 05): min 84px, white, 1px #E7E9EE, 18px radius, padding 10/4/10/10 + the 1px border (CSS border-box) = 8/4/8/8 sdp, 12px gap between every child.
+     Row gap 10px (8sdp) = 5 top + 3 bottom; page gutter 20px = 4 + 5 here + 11/10 on the list. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_4sdp"
+    android:layout_marginTop="@dimen/_5sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginBottom="@dimen/_3sdp"
+    android:background="@drawable/bg_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/_63sdp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_8sdp"
+    android:paddingTop="@dimen/_8sdp"
+    android:paddingEnd="@dimen/_4sdp"
+    android:paddingBottom="@dimen/_8sdp">
+
+    <!-- 104x60 media, 12px radius; no-preview state is a bare 26px red glyph in the design, so the tile is sized to the glyph -->
+    <FrameLayout
+        android:layout_width="@dimen/row_thumb_width"
+        android:layout_height="@dimen/row_thumb_height">
+
+        <com.livetv.iptvonline.smartiptv.IPTV.ui.common.ChannelThumbView
+            android:id="@+id/thumb"
+            android:theme="@style/ThemeOverlay.IPTV.Thumb.Bare"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_thumb_12"
+            app:logoPadding="@dimen/_5sdp"
+            app:tileIconSize="@dimen/_20sdp"
+            app:tileSize="@dimen/_20sdp" />
+
+        <TextView
+            android:id="@+id/tvQuality"
+            style="@style/Text.OnMedia"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_14sdp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:layout_marginBottom="@dimen/_4sdp"
+            android:background="@drawable/bg_badge_small"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/_4sdp"
+            android:paddingEnd="@dimen/_4sdp"
+            android:textSize="@dimen/text_micro" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvName"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:maxLines="1"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_body" />
+
+        <TextView
+            android:id="@+id/tvCategories"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:maxLines="1" />
+
+        <!-- 12px #0174FC, 14px history glyph, 4px gap -->
+        <TextView
+            android:id="@+id/tvWatched"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:drawableStart="@drawable/ic_history_11"
+            android:drawablePadding="@dimen/_3sdp"
+            android:drawableTint="@color/color_accent_light"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:textColor="@color/color_accent_light"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 44px circles, 12px apart: 23px heart (#0174FC saved / #8A90A0), 22px more_vert (#3F4552) -->
+    <ImageView
+        android:id="@+id/btnFavorite"
+        style="@style/IconButton.Plain"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:contentDescription="@string/cd_favorite"
+        android:padding="@dimen/_8sdp"
+        android:src="@drawable/sel_favorite"
+        app:tint="@color/selector_fav_tint" />
+
+    <ImageView
+        android:id="@+id/btnMore"
+        style="@style/IconButton.Plain"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:contentDescription="@string/cd_more_actions"
+        android:src="@drawable/ic_more_vert"
+        app:tint="@color/color_text_soft" />
+</LinearLayout>

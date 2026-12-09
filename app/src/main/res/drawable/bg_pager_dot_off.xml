@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- onboarding pager dot, inactive: 8 x 8px #E1E4EA (size it _6sdp x _6sdp) -->
+    <solid android:color="@color/color_stroke" />
+    <corners android:radius="@dimen/_3sdp" />
+</shape>

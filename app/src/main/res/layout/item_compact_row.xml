@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used by the player's channel list and by search results.
+     Design row: 72px high, 18px radius, white + 1px #E7E9EE (playing: #F2F3F6 + 1px #0174FC), padding 0 6px 0 12px,
+     12px gap between thumb / text / [equalizer] / heart; 76x44 thumb, 15px/600 name, 12.5px #666C7A categories (2px gap),
+     22px #0174FC graphic_eq when playing, 44px heart button with a 24px glyph. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_54sdp"
+    android:layout_marginTop="@dimen/_4sdp"
+    android:layout_marginBottom="@dimen/_4sdp"
+    android:background="@drawable/bg_row_select"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_9sdp"
+    android:paddingEnd="@dimen/_5sdp">
+
+    <com.livetv.iptvonline.smartiptv.IPTV.ui.common.ChannelThumbView
+        android:id="@+id/thumb"
+        android:theme="@style/ThemeOverlay.IPTV.Thumb.Bare"
+        android:layout_width="@dimen/player_row_thumb_width"
+        android:layout_height="@dimen/player_row_thumb_height"
+        android:background="@drawable/bg_thumb_11"
+        app:logoPadding="@dimen/_3sdp"
+        app:tileIconSize="@dimen/_17sdp"
+        app:tileSize="@dimen/_23sdp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvName"
+            style="@style/Text.BodyStrong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/color_text_primary" />
+
+        <TextView
+            android:id="@+id/tvCategories"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/color_text_secondary" />
+    </LinearLayout>
+
+    <!-- now-playing marker: graphic_eq 22px, #0174FC, 12px gap from the text -->
+    <ImageView
+        android:id="@+id/ivActive"
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_graphic_eq"
+        android:visibility="gone"
+        app:tint="@color/color_accent_light" />
+
+    <!-- 44px heart button, 24px glyph (center = glyph drawn at its exact 18sdp), 12px gap from the text / marker.
+         #0174FC filled when saved, #8A90A0 outline when not (selector_fav_tint). -->
+    <ImageView
+        android:id="@+id/btnFavorite"
+        style="@style/IconButton.Plain"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:contentDescription="@string/cd_favorite"
+        android:padding="@dimen/_7sdp"
+        android:scaleType="center"
+        android:src="@drawable/sel_favorite"
+        app:tint="@color/selector_fav_tint" />
+</LinearLayout>

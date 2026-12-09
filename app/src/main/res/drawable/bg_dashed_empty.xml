@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- "no channels / no playlists in this filter" box: no fill, 1px dashed #E1E4EA, 22px radius -->
+    <corners android:radius="@dimen/_17sdp" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_stroke" android:dashWidth="@dimen/_3sdp" android:dashGap="@dimen/_3sdp" />
+</shape>

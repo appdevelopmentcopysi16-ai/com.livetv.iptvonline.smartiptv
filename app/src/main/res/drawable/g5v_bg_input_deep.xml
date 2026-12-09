@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sheet input (54px) on a white sheet: #F5F6F8 + 1px #E1E4EA, red #E5383B only in the error state (activated).
+     The rename sheet auto-focuses its field, and the design keeps the grey border there (outline:none), so no focused state. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:drawable="@drawable/bg_input_deep_error" />
+    <item android:drawable="@drawable/bg_input_deep_default" />
+</selector>

@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- CSS: linear-gradient(135deg, #0174FC, #015FCF); radius 11px (onboarding mini tile) -->
+    <gradient android:startColor="@color/color_gradient_start" android:endColor="@color/color_gradient_end" android:angle="315" />
+    <corners android:radius="@dimen/_8sdp" />
+</shape>

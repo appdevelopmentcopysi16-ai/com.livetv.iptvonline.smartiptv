@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/addRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- header: 8px / 20px / 16px padding, 44px back circle, 12px gap, 20px title + 13px subtitle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="@dimen/spacing_sm"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/spacing_lg">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                style="@style/IconButton"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_arrow_back" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_title"
+                    android:textColor="@color/color_text_primary" />
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_subtitle" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/screen_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- tabs: white group, 1px #E1E4EA, 18px radius, 4px padding, 46px segments (14px radius), 15px / 600, 20px icon + 8px gap -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tab_group"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/_3sdp">
+
+                    <LinearLayout
+                        android:id="@+id/tabUrl"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_35sdp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_tab_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_marginEnd="@dimen/_6sdp"
+                            android:duplicateParentState="true"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_link"
+                            app:tint="@color/selector_tab_text" />
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:duplicateParentState="true"
+                            android:text="@string/tab_import_url"
+                            android:textColor="@color/selector_tab_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tabFile"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_35sdp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_tab_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_marginEnd="@dimen/_6sdp"
+                            android:duplicateParentState="true"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_upload_file"
+                            app:tint="@color/selector_tab_text" />
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:duplicateParentState="true"
+                            android:text="@string/tab_upload_file"
+                            android:textColor="@color/selector_tab_text" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- name: 20px section gap, 14px / 600 label + red *, 8px, 56px input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_playlist_name"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/text_body_small" />
+
+                    <TextView
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_3sdp"
+                        android:text="*"
+                        android:textColor="@color/color_error"
+                        android:textSize="@dimen/text_body_small" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/fieldName"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:addStatesFromChildren="true"
+                    android:background="@drawable/g5v_bg_input">
+
+                    <EditText
+                        android:id="@+id/etName"
+                        style="@style/Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="@string/hint_playlist_name"
+                        android:inputType="textCapWords"
+                        android:paddingStart="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_12sdp"
+                        android:textColor="@color/color_text_primary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvNameError"
+                    style="@style/Text.Error"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:drawableStart="@drawable/g5_ic_error_16"
+                    android:drawableTint="@color/color_error"
+                    android:gravity="center_vertical"
+                    android:visibility="gone" />
+
+                <!-- URL tab -->
+                <LinearLayout
+                    android:id="@+id/groupUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_m3u_url"
+                            android:textColor="@color/color_text_primary"
+                            android:textSize="@dimen/text_body_small" />
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_3sdp"
+                            android:text="*"
+                            android:textColor="@color/color_error"
+                            android:textSize="@dimen/text_body_small" />
+                    </LinearLayout>
+
+                    <!-- 56px field, 16px radius, 16px / 6px padding, red link glyph 20px, input flex, 44px clear button -->
+                    <LinearLayout
+                        android:id="@+id/fieldUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/input_height"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:addStatesFromChildren="true"
+                        android:background="@drawable/g5v_bg_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_5sdp">
+
+                        <ImageView
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_link"
+                            app:tint="@color/color_accent_light" />
+
+                        <EditText
+                            android:id="@+id/etUrl"
+                            style="@style/Input"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_m3u_url"
+                            android:inputType="textUri"
+                            android:textColor="@color/color_text_primary" />
+
+                        <ImageView
+                            android:id="@+id/btnClearUrl"
+                            style="@style/IconButton.Plain"
+                            android:contentDescription="@string/cd_clear"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_close_plain"
+                            android:visibility="gone"
+                            app:tint="@color/color_text_secondary" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvUrlError"
+                        style="@style/Text.Error"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:drawableStart="@drawable/g5_ic_error_16"
+                        android:drawableTint="@color/color_error"
+                        android:gravity="center_vertical"
+                        android:visibility="gone" />
+
+                    <!-- 12.5px / #8A90A0 hint -->
+                    <TextView
+                        android:id="@+id/tvUrlHint"
+                        style="@style/Text.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:text="@string/add_url_hint"
+                        android:textColor="@color/color_text_tertiary" />
+
+                    <!-- section header: 17px / 600 left, 12px secondary right, baseline aligned -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Text.Subtitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/add_suggested"
+                            android:textColor="@color/color_text_primary" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/add_suggested_source" />
+                    </LinearLayout>
+
+                    <!-- rows carry the 12px gap as their own top margin (header -> row = row -> row = 12px) -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvSuggestions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                </LinearLayout>
+
+                <!-- file tab -->
+                <LinearLayout
+                    android:id="@+id/groupFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_m3u_file"
+                            android:textColor="@color/color_text_primary"
+                            android:textSize="@dimen/text_body_small" />
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_3sdp"
+                            android:text="*"
+                            android:textColor="@color/color_error"
+                            android:textSize="@dimen/text_body_small" />
+                    </LinearLayout>
+
+                    <!-- drop zone: #EEF0F3 well, 1.5px dashed #D3D7DF, 20px radius, 28px / 20px padding, 10px gaps -->
+                    <LinearLayout
+                        android:id="@+id/dropZone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:background="@drawable/g5v_bg_dropzone"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/_15sdp"
+                        android:paddingTop="@dimen/_21sdp"
+                        android:paddingEnd="@dimen/_15sdp"
+                        android:paddingBottom="@dimen/_21sdp">
+
+                        <!-- 60px tile (#F2F3F6 + 1px #E1E4EA, 20px radius), 30px red glyph -->
+                        <ImageView
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_45sdp"
+                            android:background="@drawable/bg_tile_raised"
+                            android:importantForAccessibility="no"
+                            android:padding="@dimen/_11sdp"
+                            android:src="@drawable/ic_upload_file"
+                            app:tint="@color/color_accent_light" />
+
+                        <TextView
+                            style="@style/Text.Subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:text="@string/choose_m3u_file"
+                            android:textColor="@color/color_text_primary"
+                            android:textSize="@dimen/text_button" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:text="@string/choose_m3u_hint" />
+                    </LinearLayout>
+
+                    <!-- chosen file: white card, 1px green (#16A34A) border, 18px radius, padding 12 / 8 / 12 / 12 -->
+                    <LinearLayout
+                        android:id="@+id/fileCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:background="@drawable/g5_bg_file_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/_9sdp"
+                        android:paddingTop="@dimen/_9sdp"
+                        android:paddingEnd="@dimen/_6sdp"
+                        android:paddingBottom="@dimen/_9sdp"
+                        android:visibility="gone">
+
+                        <!-- 46px #E6F1FF tile (14px radius), 24px red description glyph -->
+                        <FrameLayout
+                            android:layout_width="@dimen/_35sdp"
+                            android:layout_height="@dimen/_35sdp"
+                            android:background="@drawable/bg_tile_high_14">
+
+                            <ImageView
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_description"
+                                app:tint="@color/color_accent_light" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_9sdp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvFileName"
+                                style="@style/Text.BodyStrong"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@color/color_text_primary" />
+
+                            <TextView
+                                android:id="@+id/tvFileMeta"
+                                style="@style/Text.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:drawableStart="@drawable/g5_ic_check_circle_15"
+                                android:drawablePadding="@dimen/_4sdp"
+                                android:drawableTint="@color/color_success"
+                                android:gravity="center_vertical"
+                                android:text="@string/file_ready"
+                                android:textColor="@color/color_success" />
+                        </LinearLayout>
+
+                        <!-- 44px remove button, 20px close glyph -->
+                        <ImageView
+                            android:id="@+id/btnRemoveFile"
+                            style="@style/IconButton.Plain"
+                            android:contentDescription="@string/cd_remove_file"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_close_plain"
+                            app:tint="@color/color_text_secondary" />
+                    </LinearLayout>
+
+                    <!-- 36px link button, 8px under the card -->
+                    <TextView
+                        android:id="@+id/btnChangeFile"
+                        style="@style/Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_27sdp"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:minHeight="@dimen/_27sdp"
+                        android:text="@string/choose_different_file"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvFileError"
+                        style="@style/Text.Error"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:drawableStart="@drawable/g5_ic_error_16"
+                        android:drawableTint="@color/color_error"
+                        android:gravity="center_vertical"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- load failure: rgba(229,56,59,.08) + 1px rgba(229,56,59,.4), 18px radius, padding 14 / 16, 12px gap, 24px wifi_off -->
+                <LinearLayout
+                    android:id="@+id/errorBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:background="@drawable/bg_error_banner"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingTop="@dimen/_11sdp"
+                    android:paddingEnd="@dimen/_12sdp"
+                    android:paddingBottom="@dimen/_11sdp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_wifi_off"
+                        app:tint="@color/color_error" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_9sdp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.BodyStrong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/add_error_title"
+                            android:textColor="@color/color_text_primary" />
+
+                        <!-- 13px / #3F4552 / line-height 1.45 (~19px) -->
+                        <TextView
+                            android:id="@+id/tvErrorDesc"
+                            style="@style/Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:text="@string/add_error_desc"
+                            android:textColor="@color/color_text_soft"
+                            android:textSize="@dimen/text_label"
+                            app:lineHeight="@dimen/_14sdp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+
+        <!-- CTA bar: #F5F6F8 + 1px #E7E9EE top border, padding 12 / 20 / 14 (+1px border), 56px gradient button -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/g5_bg_cta_bar"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="@dimen/_10sdp"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/_11sdp">
+
+            <LinearLayout
+                android:id="@+id/btnAdd"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:text="@string/action_add_playlist"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/text_button" />
+
+                <ImageView
+                    android:layout_width="@dimen/_17sdp"
+                    android:layout_height="@dimen/_17sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:duplicateParentState="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_add"
+                    app:tint="@color/white" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <include layout="@layout/reso_layout_medium_native" />
+
+    </LinearLayout>
+
+    <!-- loading: rgba(245,246,248,.86) veil, 280px white card (24px radius, 1px #E1E4EA), 28 / 24 padding, 14px gaps -->
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_scrim_light"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="@dimen/_210sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_loading_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_18sdp"
+            android:paddingTop="@dimen/_21sdp"
+            android:paddingEnd="@dimen/_18sdp"
+            android:paddingBottom="@dimen/_21sdp">
+
+            <!-- 44px spinner: 3px ring rgba(120,126,140,.28), top quarter #0174FC, 0.9s -->
+            <ImageView
+                android:layout_width="@dimen/_33sdp"
+                android:layout_height="@dimen/_33sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/g5_anim_spinner" />
+
+            <TextView
+                style="@style/Text.Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:text="@string/add_loading_title"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_title_sm" />
+
+            <TextView
+                android:id="@+id/tvLoadingDesc"
+                style="@style/Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:gravity="center"
+                app:lineHeight="@dimen/_15sdp" />
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

@@ -1,0 +1,6 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- 72px empty-state tile (no channels / no results): #F2F3F6 + 1px #E1E4EA, 24px radius -->
+    <solid android:color="@color/color_surface_raised" />
+    <corners android:radius="@dimen/_18sdp" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_stroke" />
+</shape>

@@ -1,0 +1,1 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><!-- white + 1px #E1E4EA, 16px radius (player "Favorite" button, 48px) --><item><shape android:shape="rectangle"><solid android:color="@color/color_surface" /><corners android:radius="@dimen/_12sdp" /><stroke android:width="@dimen/stroke_width" android:color="@color/color_stroke" /></shape></item></layer-list>

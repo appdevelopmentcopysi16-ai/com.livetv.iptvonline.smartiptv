@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language row (design 02): 68px high, radius 18, padding 0 16px, gap 14px, 10px between rows, 20px page gutter.
+     Unselected = white + 1px #E7E9EE (items_bg); selected = #F2F3F6 + 1px #0174FC (language_selected_bg) - both set by LanguageAdapter. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_51sdp"
+    android:layout_marginStart="@dimen/screen_padding"
+    android:layout_marginEnd="@dimen/screen_padding"
+    android:layout_marginBottom="@dimen/spacing_item"
+    android:background="@drawable/items_bg"
+    android:paddingStart="@dimen/spacing_lg"
+    android:paddingEnd="@dimen/spacing_lg">
+
+    <!-- 42px tile, radius 13, 13px / 600 / +0.04em code: #E6F1FF + #0174FC (selected: gradient + white) -->
+    <TextView
+        android:id="@+id/icLang"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:background="@drawable/bg_lang_icon_tile"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.04"
+        android:text="EN"
+        android:textColor="@color/color_accent_light"
+        android:textSize="@dimen/text_label"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- native name 16px / 600 + english name 13px #666C7A, 2px apart; 14px gap either side -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_11sdp"
+        android:layout_marginEnd="@dimen/_11sdp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/ivUnselected"
+        app:layout_constraintStart_toEndOf="@+id/icLang"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="Spanish"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_button" />
+
+        <TextView
+            android:id="@+id/tvSubText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="(English)"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_label" />
+    </LinearLayout>
+
+    <!-- 24px radio ring (2px #C2C6D0); the selected ring (2px #0174FC + 12px dot) is shown on top of it only for the chosen row -->
+    <ImageView
+        android:id="@+id/ivUnselected"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_unselected_lang"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivSelected"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_selected_lang"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

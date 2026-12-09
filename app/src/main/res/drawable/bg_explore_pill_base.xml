@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- "Explore >" pill: #E6F1FF, 14px radius -->
+    <solid android:color="@color/color_accent_tint" />
+    <corners android:radius="@dimen/_11sdp" />
+</shape>

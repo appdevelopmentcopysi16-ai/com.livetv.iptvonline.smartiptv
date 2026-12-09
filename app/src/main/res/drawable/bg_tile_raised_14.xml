@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- refresh dialog row (52px): #F2F3F6, 14px radius, no border -->
+    <solid android:color="@color/color_surface_raised" />
+    <corners android:radius="@dimen/_11sdp" />
+</shape>

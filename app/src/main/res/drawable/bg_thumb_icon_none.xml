@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- bare glyph: no tile behind the "no preview" icon (list rows, player rows, sheets, hero, playlist collage) -->
+    <solid android:color="@color/transparent" />
+</shape>

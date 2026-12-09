@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Channel-form chip (design 15): 38px high, padding 0 13, 14px radius, 13.5px / 600; selected = red gradient + white label,
+     unselected = white + 1px #E1E4EA + #666C7A label (bg_chip / selector_chip_text). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Text"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/_29sdp"
+    android:background="@drawable/bg_chip"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:maxLines="1"
+    android:paddingStart="@dimen/_10sdp"
+    android:paddingEnd="@dimen/_10sdp"
+    android:textColor="@color/selector_chip_text"
+    android:textSize="@dimen/_10sdp"
+    android:fontFamily="@font/plus_jakarta_sans_semibold" />

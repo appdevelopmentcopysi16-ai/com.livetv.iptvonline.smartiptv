@@ -1,0 +1,6 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- input on a white sheet / dialog (54px): #F5F6F8 + 1px, 16px radius -->
+    <solid android:color="@color/color_surface_input_deep" />
+    <corners android:radius="@dimen/radius_input" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_error" />
+</shape>

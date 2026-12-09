@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chosen M3U file card: white + 1px #16A34A (success) border, 18px radius -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/color_surface" />
+    <corners android:radius="@dimen/radius_row" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_success" />
+</shape>

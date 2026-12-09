@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "336327868546",
+    "project_id": "iptvonline--smartiptv",
+    "storage_bucket": "iptvonline--smartiptv.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:336327868546:android:28ffc2189663d8472c349b",
+        "android_client_info": {
+          "package_name": "com.livetv.iptvonline.smartiptv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBL_edU1mGKfIY8UpZFFFKFTwIDjzJBtyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

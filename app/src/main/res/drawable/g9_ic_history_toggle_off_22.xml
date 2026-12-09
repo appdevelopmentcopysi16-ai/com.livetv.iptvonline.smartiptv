@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_history_toggle_off drawn in a 22px box (same row size as the 22px icons of the channel actions sheet); the shared vector is 24px -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/_17sdp"
+        android:height="@dimen/_17sdp"
+        android:drawable="@drawable/ic_history_toggle_off" />
+</layer-list>

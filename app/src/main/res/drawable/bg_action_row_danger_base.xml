@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- destructive action row: rgba(229,56,59,.08), 16px radius -->
+    <solid android:color="@color/color_error_banner" />
+    <corners android:radius="@dimen/_12sdp" />
+</shape>

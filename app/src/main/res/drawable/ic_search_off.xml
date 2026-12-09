@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "search_off" (FILL 0): lens ring + handle with a filled cancel badge -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_18sdp"
+    android:height="@dimen/_18sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M5,10.27A5.5,5.5 0 1 1 13.4,14.2"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M15,14.05L20.5,19.55"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M2,17a5,5 0 1 0 10,0a5,5 0 1 0 -10,0zM7,16.123L8.142,14.982A0.62,0.62 0 0 1 9.018,15.858L7.877,17L9.018,18.142A0.62,0.62 0 0 1 8.142,19.018L7,17.877L5.858,19.018A0.62,0.62 0 0 1 4.982,18.142L6.123,17L4.982,15.858A0.62,0.62 0 0 1 5.858,14.982Z" />
+</vector>

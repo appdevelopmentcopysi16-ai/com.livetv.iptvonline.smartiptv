@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Channel header under the video (design: padding-top 18, 16px gap, name 22px/600/-0.01em, 6px gap, one row of
+     24px status chip + quality chip + 13px category text (8px gaps), 48px white "Favorite" pill with a 14px gap,
+     then the "In <list>" title row 16px lower, 16px above the first row (rows add a 4sdp margin of their own). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/_14sdp"
+    android:paddingBottom="@dimen/_8sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvName"
+                style="@style/Text.Headline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:letterSpacing="-0.01"
+                android:maxLines="1"
+                android:textColor="@color/color_text_primary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- 24px chip: #F2F3F6 + 1px #E1E4EA, 8px radius, 11.5px / 600, 6px dot + 5px gap in the status colour -->
+                <TextView
+                    android:id="@+id/tvStatus"
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_18sdp"
+                    android:background="@drawable/bg_status_chip"
+                    android:drawableStart="@drawable/bg_dot_status"
+                    android:drawablePadding="@dimen/_4sdp"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:paddingEnd="@dimen/_6sdp"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:id="@+id/tvQuality"
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:background="@drawable/bg_status_chip"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:paddingEnd="@dimen/_6sdp"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_9sdp" />
+
+                <!-- 13px #666C7A, same row as the chips, ellipsised -->
+                <TextView
+                    android:id="@+id/tvCategories"
+                    style="@style/Text.Label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 48px high white pill, 16px radius, 1px #E1E4EA, padding 0 14, 22px heart + 6px gap + 14px / 600 label -->
+        <LinearLayout
+            android:id="@+id/btnFavorite"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_marginStart="@dimen/_11sdp"
+            android:background="@drawable/bg_search_pill_button_14"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_11sdp"
+            android:paddingEnd="@dimen/_11sdp">
+
+            <ImageView
+                android:id="@+id/ivFavorite"
+                android:layout_width="@dimen/_17sdp"
+                android:layout_height="@dimen/_17sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/sel_favorite"
+                app:tint="@color/selector_fav_tint" />
+
+            <TextView
+                android:id="@+id/tvFavorite"
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:text="@string/player_favorite"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_11sdp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- "In <list>" 17px / 600 + count 13px #666C7A, baseline aligned, 16px below the name row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvListTitle"
+            style="@style/Text.Subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/color_text_primary" />
+
+        <TextView
+            android:id="@+id/tvListCount"
+            style="@style/Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language search field (design 02): 52px high, radius 16, white + 1px #E1E4EA, padding 0 16px, 22px search glyph #666C7A,
+     10px gap, 15px text, placeholder #9AA0AD. Wrapper padding in the design: 20px top / 20px sides / 12px bottom. -->
+<EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/etSearchLanguage"
+    style="@style/Input"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/search_height"
+    android:layout_marginStart="@dimen/screen_padding"
+    android:layout_marginTop="@dimen/screen_padding"
+    android:layout_marginEnd="@dimen/screen_padding"
+    android:layout_marginBottom="@dimen/spacing_md"
+    android:background="@drawable/bg_input_default"
+    android:drawableStart="@drawable/g1_ic_search"
+    android:drawablePadding="@dimen/_8sdp"
+    android:drawableTint="@color/color_text_secondary"
+    android:gravity="center_vertical"
+    android:hint="Search language"
+    android:imeOptions="actionSearch"
+    android:inputType="text"
+    android:paddingStart="@dimen/spacing_lg"
+    android:paddingEnd="@dimen/spacing_lg"
+    android:textColor="@color/color_text_primary"
+    android:textColorHint="@color/color_text_hint"
+    android:textSize="@dimen/text_body" />

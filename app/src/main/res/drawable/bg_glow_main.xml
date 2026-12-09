@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CSS: radial-gradient(110% 40% at 0% 0%, rgba(229,56,59,.10) 0%, transparent 70%) on the main tabs (top-left glow).
+     True ellipse (see bg_splash_glow): drawable-nodpi/tex_glow_main.png, centre 0% / 0%, fall-off to 0 at 77% of the width / 28% of the height. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filter="true"
+    android:gravity="fill"
+    android:src="@drawable/tex_glow_main" />

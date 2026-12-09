@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- page surface #F5F6F8 -->
+    <item>
+        <color android:color="@color/bg_color" />
+    </item>
+
+    <!-- CSS: radial-gradient(110% 40% at 0% 0%, rgba(1,116,252,.10) 0%, transparent 70%) on the main tabs (true ellipse, see bg_glow_main).
+         Plain pages (add playlist, playlist channels, player, search, privacy, settings, language) should use @color/color_background instead. -->
+    <item android:drawable="@drawable/bg_glow_main" />
+</layer-list>

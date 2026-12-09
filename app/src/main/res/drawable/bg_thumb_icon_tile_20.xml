@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- "no preview" glyph tile on the big channel card (64px): rgba(229,56,59,.22) + 1px rgba(229,56,59,.35), 20px radius -->
+    <solid android:color="@color/color_thumb_icon_bg" />
+    <corners android:radius="@dimen/_15sdp" />
+    <stroke android:width="@dimen/stroke_width" android:color="@color/color_thumb_icon_stroke" />
+</shape>

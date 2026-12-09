@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- about dialog stats card: #F2F3F6, 16px radius, no border -->
+    <solid android:color="@color/color_surface_raised" />
+    <corners android:radius="@dimen/_12sdp" />
+</shape>

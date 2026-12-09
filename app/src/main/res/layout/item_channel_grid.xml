@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grid channel card (design 21 "Channel Card Light"): white, 1px #E7E9EE, 20px radius; 16:9 media inset 6px (+1px border = 7px = 5sdp).
+     Info block padding 10px 12px 12px + the 1px border -> 13px sides / bottom (10sdp).
+     Cell gap 12px (9sdp) = 4 + 5 horizontally, 5 + 4 vertically; page gutter 20px = 4 + 5 here + 11/10 on the list. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_4sdp"
+    android:layout_marginTop="@dimen/_5sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginBottom="@dimen/_4sdp"
+    android:background="@drawable/bg_card_small"
+    android:clickable="true"
+    android:focusable="true">
+
+    <com.livetv.iptvonline.smartiptv.IPTV.ui.common.ChannelThumbView
+        android:id="@+id/thumb"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:background="@drawable/bg_thumb_15"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tileIconSize="@dimen/_20sdp"
+        app:tileSize="@dimen/_35sdp" />
+
+    <TextView
+        android:id="@+id/tvQuality"
+        style="@style/Text.OnMedia"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_17sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:background="@drawable/g3v_bg_badge_grid"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:gravity="center_vertical"
+        android:letterSpacing="0.02"
+        android:paddingStart="@dimen/_5sdp"
+        android:paddingEnd="@dimen/_5sdp"
+        android:textSize="@dimen/text_micro"
+        app:layout_constraintStart_toStartOf="@id/thumb"
+        app:layout_constraintTop_toTopOf="@id/thumb" />
+
+    <!-- 36px dim disc, 20px heart (white / #FF4D52 on artwork) -->
+    <ImageView
+        android:id="@+id/btnFavorite"
+        android:layout_width="@dimen/_27sdp"
+        android:layout_height="@dimen/_27sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginEnd="@dimen/_4sdp"
+        android:background="@drawable/bg_circle_dim"
+        android:contentDescription="@string/cd_favorite"
+        android:padding="@dimen/_6sdp"
+        android:src="@drawable/sel_favorite"
+        app:layout_constraintEnd_toEndOf="@id/thumb"
+        app:layout_constraintTop_toTopOf="@id/thumb"
+        app:tint="@color/selector_fav_tint_media" />
+
+    <!-- info block: padding 10px 12px 12px, 3px between lines -->
+    <TextView
+        android:id="@+id/tvName"
+        style="@style/Text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:ellipsize="end"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:maxLines="1"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/thumb" />
+
+    <TextView
+        android:id="@+id/tvCategories"
+        style="@style/Text.Caption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvName" />
+
+    <!-- "Watched 5m ago": 12px #0174FC with a 14px history glyph, 4px gap; 5px under the category line (3px flex gap + 2px margin) -->
+    <TextView
+        android:id="@+id/tvWatched"
+        style="@style/Text.Caption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:drawableStart="@drawable/ic_history_11"
+        android:drawablePadding="@dimen/_3sdp"
+        android:drawableTint="@color/color_accent_light"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:textColor="@color/color_accent_light"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCategories" />
+
+    <!-- 40px "more" square (13px radius) with a 20px glyph (15sdp, drawn at its own size); 11px under the text (3px flex gap + 8px padding) -->
+    <ImageView
+        android:id="@+id/btnMore"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/bg_more_button_13"
+        android:contentDescription="@string/cd_more_actions"
+        android:scaleType="center"
+        android:src="@drawable/g3v_ic_more_horiz_15"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvWatched"
+        app:tint="@color/black" />
+
+    <!-- 40px #E6F1FF chevron square (13px radius) with a 22px #0174FC glyph -->
+    <ImageView
+        android:id="@+id/btnOpen"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/bg_more_button_13"
+        android:contentDescription="@string/action_explore"
+        android:padding="@dimen/_7sdp"
+        android:src="@drawable/ic_chevron_right"
+        app:layout_constraintBottom_toBottomOf="@id/btnMore"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnMore"
+        app:tint="@color/black" />
+</androidx.constraintlayout.widget.ConstraintLayout>

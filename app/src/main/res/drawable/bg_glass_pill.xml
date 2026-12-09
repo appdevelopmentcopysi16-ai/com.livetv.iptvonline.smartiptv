@@ -1,0 +1,1 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><!-- "Tap to unlock" pill: rgba(11,13,22,.7) + 1px rgba(255,255,255,.2), fully rounded --><solid android:color="@color/color_glass_pill" /><corners android:radius="@dimen/_18sdp" /><stroke android:width="@dimen/stroke_width" android:color="@color/color_glass_pill_stroke" /></shape>
